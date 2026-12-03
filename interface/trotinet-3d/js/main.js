@@ -51,7 +51,7 @@ let misturador = new THREE.AnimationMixer(cena);
 let acaoDobrar = null;
 let acaoRodas = null;
 
-// Carregar GLTF
+// Carregar GLTF (../blender/trotinete.gltf)
 let carregador = new GLTFLoader();
 carregador.load(
   "../blender/trotinete.gltf",
@@ -72,6 +72,7 @@ carregador.load(
     modelo.position.y -= boxAjustada.min.y;
 
     cena.add(modelo);
+    console.log("Modelo carregado! Animações encontradas:", gltf.animations);
 
     quadro = cena.getObjectByName("Quadro");
 
@@ -86,16 +87,20 @@ carregador.load(
       }
     });
 
-    gltf.animations.forEach((clip, idx) => {
-      if (clip.name === "Dobrar" || idx === 0) {
-        acaoDobrar = misturador.clipAction(clip);
-        acaoDobrar.setLoop(THREE.LoopOnce);
-        acaoDobrar.clampWhenFinished = true;
+    // Força a primeira animação disponível do Blender a tocar
+    if (gltf.animations && gltf.animations.length > 0) {
+      acaoDobrar = misturador.clipAction(gltf.animations[0]);
+      acaoDobrar.setLoop(THREE.LoopOnce);
+      acaoDobrar.clampWhenFinished = true;
+
+      if (gltf.animations.length > 1) {
+        acaoRodas = misturador.clipAction(gltf.animations[1]);
       }
-      if (clip.name === "RodarRodas" || idx === 1) {
-        acaoRodas = misturador.clipAction(clip);
-      }
-    });
+    }
+  },
+  undefined,
+  function (erro) {
+    console.error("Erro ao carregar ../blender/trotinete.gltf:", erro);
   }
 );
 
@@ -159,8 +164,14 @@ document.getElementById("cam_roda").onclick = function () { setCam([0.85, 0.4, 0
 
 // Animações e Farol
 document.getElementById("btn_play").onclick = () => {
-  if (acaoDobrar) { acaoDobrar.paused = false; acaoDobrar.play(); }
-  if (acaoRodas) { acaoRodas.paused = false; acaoRodas.play(); }
+  if (acaoDobrar) {
+    acaoDobrar.paused = false;
+    acaoDobrar.play();
+  }
+  if (acaoRodas) {
+    acaoRodas.paused = false;
+    acaoRodas.play();
+  }
 };
 
 document.getElementById("btn_reverse").onclick = () => {
@@ -183,8 +194,14 @@ document.getElementById("btn_repor").onclick = () => {
     const orig = materiaisOriginais.get(m.uuid);
     if (orig) m.material = orig.clone();
   });
-  if (acaoDobrar) { acaoDobrar.stop(); acaoDobrar.timeScale = 1; }
-  if (acaoRodas) { acaoRodas.stop(); acaoRodas.timeScale = 1; }
+  if (acaoDobrar) {
+    acaoDobrar.stop();
+    acaoDobrar.timeScale = 1;
+  }
+  if (acaoRodas) {
+    acaoRodas.stop();
+    acaoRodas.timeScale = 1;
+  }
   farolOn = false;
   luzFarol.intensity = 0;
   cena.background.set("#ffffff");
