@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trotiNET | Detalhe do Produto 3D</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="./index.html" class="nav-logo" title="Início">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18h9l-2-11h-3"/><path d="M12 7h4"/><path d="M11 21l2-3"/>
+      </svg>
+    </a>
+
+    <a href="./index.html" class="brand-title">trotiNET</a>
+
+    <div class="nav-actions">
+      <button id="btn-carrinho" class="icon-btn" title="Abrir Carrinho">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-menu" class="icon-btn" title="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <aside id="side-drawer" class="side-drawer">
+    <button id="btn-fechar-menu" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">trotiNET</h2>
+    <nav class="drawer-links">
+      <a href="./index.html" class="drawer-btn">trotinetes</a>
+      <a href="./acessorios.html" class="drawer-btn">acessórios</a>
+      <a href="./sobre.html" class="drawer-btn">sobre a marca</a>
+    </nav>
+  </aside>
+
+  <aside id="cart-drawer" class="side-drawer cart-drawer">
+    <button id="btn-fechar-carrinho" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">carrinho</h2>
+    <div id="cart-items-list" class="cart-items-list"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total-valor">0€</span></div>
+      <button id="btn-limpar-carrinho" class="drawer-btn">limpar carrinho</button>
+    </div>
+  </aside>
+
+  <main class="produto-container">
+    <h1 class="produto-titulo">
+      Trotinete Elétrica SEGWAY-NINEBOT NINEBOT E2 Pro E<br>
+      (750 W - Autonomia: 40 Km)
+    </h1>
+
+    <div class="produto-grid">
+      <div class="thumbs-coluna">
+        <button type="button" class="thumb-item active" data-img="./img/segway-e3.png">
+          <img src="./img/segway-e3.png" alt="Vista Lateral">
+        </button>
+        <button type="button" class="thumb-item" data-img="./img/segway-dobrada.png">
+          <img src="./img/segway-dobrada.png" alt="Dobrada">
+        </button>
+        <button type="button" class="thumb-item" data-img="./img/segway-frente.png">
+          <img src="./img/segway-frente.png" alt="Frente">
+        </button>
+        <button type="button" class="thumb-item" data-img="./img/segway-e3.png">
+          <img src="./img/segway-e3.png" alt="Perfil">
+        </button>
+        <button type="button" id="btn-ativar-3d" class="thumb-3d" title="Abrir Visualizador 3D">3D</button>
+      </div>
+
+      <div class="stage-coluna">
+        <div class="stage-box">
+          <div id="modo-foto" class="modo-foto">
+            <button type="button" id="prev-foto" class="seta-rosa left">‹</button>
+            <img id="foto-principal" src="./img/segway-e3.png" alt="Trotinete">
+            <button type="button" id="next-foto" class="seta-rosa right">›</button>
+          </div>
+
+          <div id="modo-3d" class="modo-3d oculto">
+            <canvas id="meuCanvas"></canvas>
+
+            <div class="toolbar-3d">
+              <div class="toolbar-grupo">
+                <span>Cor:</span>
+                <button type="button" id="btn_cor_preto" class="dot" style="background:#18181b;" title="Preto"></button>
+                <button type="button" id="btn_cor_roxo" class="dot" style="background:#7E72BA;" title="Roxo trotiNET"></button>
+                <button type="button" id="btn_cor_rosa" class="dot" style="background:#B03E78;" title="Magenta"></button>
+                <button type="button" id="btn_cor_vermelho" class="dot" style="background:#dc2626;" title="Vermelho"></button>
+              </div>
+
+              <div class="toolbar-grupo">
+                <button type="button" id="cam_geral" class="mini-pill active">Geral</button>
+                <button type="button" id="cam_guiador" class="mini-pill">Guiador</button>
+                <button type="button" id="cam_roda" class="mini-pill">Roda</button>
+              </div>
+
+              <div class="toolbar-grupo">
+                <button type="button" id="btn_play" class="mini-pill">▶ Dobrar/Animar</button>
+                <button type="button" id="btn_reverse" class="mini-pill">⇄ Inverter</button>
+                <button type="button" id="btn_farol" class="mini-pill">💡 Farol</button>
+                <button type="button" id="btn_repor" class="mini-pill">↺ Repor</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="vendido-por">vendido por trotiNET</p>
+      </div>
+
+      <div class="info-coluna">
+        <div class="preco-box">
+          <div class="preco-valor">250€</div>
+          <button type="button" id="btn-add-cart" class="btn-carrinho-roxo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            adicionar ao carrinho
+          </button>
+        </div>
+
+        <ul class="specs-lista">
+          <li><strong>Desempenho:</strong> Motor traseiro de 750W (máx.), velocidade até 25 km/h e inclinação até 18%.</li>
+          <li><strong>Autonomia e Bateria:</strong> Bateria de 275 Wh (tecnologia RideyLONG) com autonomia até 40 km (Modo Eco a 15 km/h) ou 27 km (Modo Sport a 25 km/h). Gestão inteligente BMS com 6 níveis de proteção.</li>
+          <li><strong>Rodas e Tração:</strong> Pneus tubeless (sem câmara de ar) de 10" à prova de fugas e Sistema de Controlo de Tração (TCS) antiderrapante.</li>
+          <li><strong>Segurança e Iluminação:</strong> Travão duplo (tambor dianteiro + eletrónico traseiro), luz dianteira antirreflexo (alcance de 13,5 m), luz de travão e piscas integrados no guiador.</li>
+          <li><strong>Design e Resistência:</strong> Dobrável, ecrã de 2,8", carga máxima de 100 kg e resistência à água IPX4 (estrutura) / IPX6 (bateria).</li>
+          <li><strong>Conectividade:</strong> Compatível com a app Segway-Ninebot (Bluetooth) e integração com a rede <strong>Apple Find My</strong> nos dispositivos Apple.</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="./index.html" class="link-back">← back</a>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module" defer src="./js/main.js"></script>
+</body>
+</html>

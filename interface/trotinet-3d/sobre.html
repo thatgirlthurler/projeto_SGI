@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trotiNET | Sobre a Marca</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="./index.html" class="nav-logo" title="Início">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18h9l-2-11h-3"/><path d="M12 7h4"/><path d="M11 21l2-3"/>
+      </svg>
+    </a>
+
+    <a href="./index.html" class="brand-title">trotiNET</a>
+
+    <div class="nav-actions">
+      <button id="btn-carrinho" class="icon-btn" title="Abrir Carrinho">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-menu" class="icon-btn" title="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <aside id="side-drawer" class="side-drawer">
+    <button id="btn-fechar-menu" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">trotiNET</h2>
+    <nav class="drawer-links">
+      <a href="./index.html" class="drawer-btn">trotinetes</a>
+      <a href="./acessorios.html" class="drawer-btn">acessórios</a>
+      <a href="./sobre.html" class="drawer-btn">sobre a marca</a>
+    </nav>
+  </aside>
+
+  <aside id="cart-drawer" class="side-drawer cart-drawer">
+    <button id="btn-fechar-carrinho" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">carrinho</h2>
+    <div id="cart-items-list" class="cart-items-list"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total-valor">0€</span></div>
+      <button id="btn-limpar-carrinho" class="drawer-btn">limpar carrinho</button>
+    </div>
+  </aside>
+
+  <main class="sobre-container">
+    <h1 class="titulo-secao">sobre a marca</h1>
+
+    <section class="sobre-hero-box">
+      <div class="sobre-texto">
+        <h2>Mobilidade elétrica simples, urbana e interativa</h2>
+        <p>
+          A <strong>trotiNET</strong> nasceu com o objetivo de transformar a forma como te deslocas na cidade e como escolhes a tua trotinete elétrica online. Combinamos modelos selecionados de alto desempenho com uma experiência de compra digital transparente.
+        </p>
+        <p>
+          Através da nossa tecnologia de <strong>visualização 3D interativa</strong>, podes explorar cada detalhe estrutural, testar diferentes acabamentos de cor, simular o mecanismo de dobragem e verificar a iluminação antes mesmo de receberes o produto em casa.
+        </p>
+      </div>
+
+      <div class="sobre-destaque-card">
+        <div class="sobre-stat">
+          <strong>100%</strong>
+          <span>Visualização 3D em Tempo Real</span>
+        </div>
+        <div class="sobre-stat">
+          <strong>0g CO₂</strong>
+          <span>Mobilidade Urbana Sustentável</span>
+        </div>
+        <div class="sobre-stat">
+          <strong>24h</strong>
+          <span>Suporte Técnico Especializado</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grelha-3-colunas sobre-pilares">
+      <article class="pilar-card">
+        <h3>1. Exploração 3D Realista</h3>
+        <p>
+          Esquece as dúvidas das fotografias estáticas. Roda o modelo em 360°, aproxima o guiador ou o motor e testa o estado dobrado diretamente no navegador.
+        </p>
+      </article>
+
+      <article class="pilar-card">
+        <h3>2. Eficiência e Segurança</h3>
+        <p>
+          Todos os modelos trotiNET são equipados com sistemas de travagem dupla, baterias de gestão inteligente BMS e iluminação LED de alta visibilidade.
+        </p>
+      </article>
+
+      <article class="pilar-card">
+        <h3>3. Compromisso Urbano</h3>
+        <p>
+          Acreditamos em cidades mais silenciosas e menos congestionadas, oferecendo soluções leves, dobráveis e compatíveis com transportes públicos.
+        </p>
+      </article>
+    </section>
+
+    <div class="sobre-cta-box">
+      <p>Pronto para configurar a tua próxima trotinete?</p>
+      <a href="./produto.html" class="btn-carrinho-roxo">experimentar configurador 3D</a>
+    </div>
+
+    <a href="./index.html" class="link-back">← back</a>
+  </main>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>

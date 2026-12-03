@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trotiNET | Detalhe do Acessório</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="./index.html" class="nav-logo" title="Início">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18h9l-2-11h-3"/><path d="M12 7h4"/><path d="M11 21l2-3"/>
+      </svg>
+    </a>
+
+    <a href="./index.html" class="brand-title">trotiNET</a>
+
+    <div class="nav-actions">
+      <button id="btn-carrinho" class="icon-btn" title="Abrir Carrinho">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-menu" class="icon-btn" title="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <aside id="side-drawer" class="side-drawer">
+    <button id="btn-fechar-menu" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">trotiNET</h2>
+    <nav class="drawer-links">
+      <a href="./index.html" class="drawer-btn">trotinetes</a>
+      <a href="./acessorios.html" class="drawer-btn">acessórios</a>
+      <a href="./sobre.html" class="drawer-btn">sobre a marca</a>
+    </nav>
+  </aside>
+
+  <aside id="cart-drawer" class="side-drawer cart-drawer">
+    <button id="btn-fechar-carrinho" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">carrinho</h2>
+    <div id="cart-items-list" class="cart-items-list"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total-valor">0€</span></div>
+      <button id="btn-limpar-carrinho" class="drawer-btn">limpar carrinho</button>
+    </div>
+  </aside>
+
+  <main class="produto-container">
+    <h1 id="acessorio-titulo" class="produto-titulo">Capacete Urbano LED SEGWAY-NINEBOT Pro</h1>
+
+    <div class="produto-grid">
+      <div id="acessorio-thumbs" class="thumbs-coluna"></div>
+
+      <div class="stage-coluna">
+        <div class="stage-box">
+          <div class="modo-foto">
+            <button type="button" id="ac-prev-foto" class="seta-rosa left">‹</button>
+            <img id="ac-foto-principal" src="" alt="Acessório">
+            <button type="button" id="ac-next-foto" class="seta-rosa right">›</button>
+          </div>
+        </div>
+        <p class="vendido-por">vendido por trotiNET</p>
+      </div>
+
+      <div class="info-coluna">
+        <div class="preco-box">
+          <div id="acessorio-preco" class="preco-valor">45€</div>
+          <button type="button" id="ac-btn-add-cart" class="btn-carrinho-roxo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            adicionar ao carrinho
+          </button>
+        </div>
+
+        <ul id="acessorio-specs" class="specs-lista"></ul>
+      </div>
+    </div>
+
+    <a href="./acessorios.html" class="link-back">← back</a>
+  </main>
+
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module">
+    const dadosAcessorios = {
+      "capacete-urbano": {
+        nome: "Capacete Urbano LED SEGWAY-NINEBOT Pro",
+        preco: 45,
+        imagens: [
+          "./img/capacete.png",
+          "./img/capacete-lado.png",
+          "./img/capacete-tras.png"
+        ],
+        specs: [
+          "<strong>Iluminação Integrada:</strong> Luz traseira LED vermelha de alta visibilidade com 3 modos (fixo, intermitente e alerta).",
+          "<strong>Construção Leve:</strong> Estrutura externa em policarbonato (PC) resistente a impactos e interior absorvente EPS.",
+          "<strong>Ventilação e Conforto:</strong> 11 entradas de ar aerodinâmicas e forro interno removível e lavável.",
+          "<strong>Ajuste Universal:</strong> Roda de ajuste micrométrico traseiro (54–61 cm) e fivela magnética rápida."
+        ]
+      },
+      "cadeado-aco": {
+        nome: "Cadeado Dobrável Alta Segurança trotiNET",
+        preco: 30,
+        imagens: [
+          "./img/cadeado.png",
+          "./img/cadeado-aberto.png",
+          "./img/cadeado-suporte.png"
+        ],
+        specs: [
+          "<strong>Resistência Máxima:</strong> Elos de aço temperado endurecido de 5 mm resistentes a corte e alavancagem.",
+          "<strong>Revestimento Protetor:</strong> Camada externa em silicone suave para não riscar a pintura do quadro da trotinete.",
+          "<strong>Transporte Prático:</strong> Inclui suporte de fixação ao espigão do guiador e 3 chaves codificadas.",
+          "<strong>Comprimento:</strong> 85 cm desdobrado, permitindo prender facilmente a postes e suportes urbanos."
+        ]
+      },
+      "bolsa-guiador": {
+        nome: "Bolsa Impermeável de Guiador 3L",
+        preco: 25,
+        imagens: [
+          "./img/bolsa.png",
+          "./img/bolsa-interior.png",
+          "./img/bolsa-montada.png"
+        ],
+        specs: [
+          "<strong>Proteção Total contra Chuva:</strong> Exterior rígido em EVA impermeável com fechos selados.",
+          "<strong>Capacidade de 3 Litros:</strong> Espaço ideal para carregador, telemóvel, chaves, carteira e ferramentas.",
+          "<strong>Fixação Firme:</strong> 4 cintas de velcro antiderrapantes compatíveis com qualquer modelo de trotinete elétrica.",
+          "<strong>Organização Interna:</strong> Compartimentos em rede elástica para evitar que os objetos abanem em andamento."
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const idAtual = params.get("item") || "capacete-urbano";
+    const produto = dadosAcessorios[idAtual] || dadosAcessorios["capacete-urbano"];
+
+    document.getElementById("acessorio-titulo").textContent = produto.nome;
+    document.getElementById("acessorio-preco").textContent = `${produto.preco}€`;
+
+    const specsEl = document.getElementById("acessorio-specs");
+    specsEl.innerHTML = produto.specs.map((s) => `<li>${s}</li>`).join("");
+
+    const thumbsContainer = document.getElementById("acessorio-thumbs");
+    const fotoPrincipal = document.getElementById("ac-foto-principal");
+    let indiceAtual = 0;
+
+    produto.imagens.forEach((src, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-item";
+      btn.innerHTML = `<img src="${src}" alt="Vista ${idx + 1}" onerror="this.style.opacity='0.25'">`;
+      btn.onclick = () => selecionarFoto(idx);
+      thumbsContainer.appendChild(btn);
+    });
+
+    const todasThumbs = thumbsContainer.querySelectorAll(".thumb-item");
+
+    function selecionarFoto(idx) {
+      indiceAtual = (idx + produto.imagens.length) % produto.imagens.length;
+      todasThumbs.forEach((t, i) => {
+        t.classList.toggle("active", i === indiceAtual);
+        t.style.border = i === indiceAtual ? "3px solid #000000" : "3px solid transparent";
+      });
+      fotoPrincipal.src = produto.imagens[indiceAtual];
+    }
+
+    document.getElementById("ac-prev-foto").onclick = () => selecionarFoto(indiceAtual - 1);
+    document.getElementById("ac-next-foto").onclick = () => selecionarFoto(indiceAtual + 1);
+
+    selecionarFoto(0);
+
+    const btnAdd = document.getElementById("ac-btn-add-cart");
+    const precoBox = document.querySelector(".preco-box");
+    let timerMsg = null;
+
+    btnAdd.onclick = () => {
+      let itens = [];
+      try {
+        itens = JSON.parse(localStorage.getItem("trotinet_itens") || "[]");
+      } catch {
+        itens = [];
+      }
+      itens.push({ nome: produto.nome, preco: produto.preco });
+      localStorage.setItem("trotinet_itens", JSON.stringify(itens));
+
+      const badge = document.getElementById("cart-count");
+      if (badge) badge.textContent = itens.length;
+
+      let msgEl = document.getElementById("msg-carrinho-sucesso");
+      if (!msgEl) {
+        msgEl = document.createElement("div");
+        msgEl.id = "msg-carrinho-sucesso";
+        msgEl.className = "msg-carrinho-sucesso";
+        precoBox.parentNode.insertBefore(msgEl, precoBox);
+      }
+      msgEl.textContent = "produto adicionado ao carrinho";
+      msgEl.classList.add("visivel");
+
+      clearTimeout(timerMsg);
+      timerMsg = setTimeout(() => msgEl.classList.remove("visivel"), 2500);
+    };
+  </script>
+</body>
+</html>
