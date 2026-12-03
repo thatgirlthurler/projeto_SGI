@@ -1,7 +1,6 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
+import { OrbitControls } from "three/addons/OrbitControls.js";
+import { GLTFLoader } from "three/addons/GLTFLoader.js";
 let cena = new THREE.Scene();
 cena.background = new THREE.Color("#ffffff");
 window.cena = cena;
