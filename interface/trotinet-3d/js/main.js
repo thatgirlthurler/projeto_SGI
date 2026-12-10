@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
 let cena = new THREE.Scene();
 cena.background = new THREE.Color("#ffffff");
 window.cena = cena;
@@ -22,12 +23,6 @@ luzPonto.position.set(3, 4, 2);
 luzPonto.castShadow = true;
 cena.add(luzPonto);
 
-const luzFarol = new THREE.SpotLight("#fffbeb", 0, 10, Math.PI / 5, 0.4);
-luzFarol.position.set(0, 1.0, 0.4);
-luzFarol.target.position.set(0, 0, 3);
-cena.add(luzFarol);
-cena.add(luzFarol.target);
-
 // Chão
 const chao = new THREE.Mesh(
   new THREE.CircleGeometry(3, 48),
@@ -37,18 +32,70 @@ chao.rotation.x = -Math.PI / 2;
 chao.receiveShadow = true;
 cena.add(chao);
 
-// OrbitControls
+// OrbitControls (zoom e rotação livre com o rato)
 const controlos = new OrbitControls(camara, renderer.domElement);
 controlos.target.set(0, 0.55, 0);
 controlos.update();
 
 // Variáveis do Modelo Blender
 let quadro = null;
+let matFarol = null;
+let matLanterna = null;
 let todasMalhas = [];
-let materiaisOriginais = new Map();
 let misturador = new THREE.AnimationMixer(cena);
+
+let acaoConduzir = null;
+let acaoAvancar = null;
 let acaoDobrar = null;
-let acaoRodas = null;
+let acaoFarol = null;
+
+let conduzindo = false;
+let avancando = false;
+let dobrada = false;
+let farolAceso = true; // Começa com os faróis acesos
+let animacaoEmCurso = false;
+
+const btnPlay = document.getElementById("btn_play");
+const btnAvancar = document.getElementById("btn_avancar");
+const btnDobrar = document.getElementById("btn_dobrar");
+const btnFarol = document.getElementById("btn_farol");
+
+function atualizarEstadoVisualLuzes(aceso) {
+  if (btnFarol) btnFarol.classList.toggle("active", aceso);
+
+  if (matFarol) {
+    matFarol.color.set(aceso ? "#fffbeb" : "#22252a");
+    matFarol.emissive = new THREE.Color("#fef08a");
+    matFarol.emissiveIntensity = aceso ? 3.5 : 0;
+  }
+  if (matLanterna) {
+    matLanterna.color.set(aceso ? "#ef4444" : "#3b0a0a");
+    matLanterna.emissive = new THREE.Color("#ff1e1e");
+    matLanterna.emissiveIntensity = aceso ? 3.0 : 0;
+  }
+}
+
+function atualizarEstadoBotoes() {
+  const botoes = [
+    { el: btnPlay, ativo: conduzindo },
+    { el: btnAvancar, ativo: avancando },
+    { el: btnDobrar, ativo: dobrada },
+    { el: btnFarol, ativo: farolAceso }
+  ];
+
+  const haMovimentoAtivo = conduzindo || avancando || dobrada;
+
+  botoes.forEach(({ el, ativo }) => {
+    if (!el) return;
+    if (animacaoEmCurso) {
+      el.disabled = true;
+    } else if (el === btnFarol) {
+      el.disabled = haMovimentoAtivo;
+    } else {
+      el.disabled = haMovimentoAtivo && !ativo;
+    }
+  });
+}
 
 // Carregar GLTF (../blender/trotinete.gltf)
 let carregador = new GLTFLoader();
@@ -71,31 +118,51 @@ carregador.load(
     modelo.position.y -= boxAjustada.min.y;
 
     cena.add(modelo);
-    console.log("Modelo carregado! Animações encontradas:", gltf.animations);
 
-    quadro = cena.getObjectByName("Quadro");
+    quadro = cena.getObjectByName("Plataforma_Corpo") || cena.getObjectByName("Quadro");
 
     modelo.traverse(function (x) {
       if (x.isMesh) {
         x.castShadow = true;
         x.receiveShadow = true;
         todasMalhas.push(x);
+
         if (x.material) {
-          materiaisOriginais.set(x.uuid, x.material.clone());
+          if (x.material.name.includes("07")) matFarol = x.material;
+          if (x.material.name.includes("06")) matLanterna = x.material;
         }
       }
     });
 
-    // Força a primeira animação disponível do Blender a tocar
-    if (gltf.animations && gltf.animations.length > 0) {
-      acaoDobrar = misturador.clipAction(gltf.animations[0]);
-      acaoDobrar.setLoop(THREE.LoopOnce);
-      acaoDobrar.clampWhenFinished = true;
-
-      if (gltf.animations.length > 1) {
-        acaoRodas = misturador.clipAction(gltf.animations[1]);
+    // Mapear as 4 animações do Blender
+    gltf.animations.forEach((clip) => {
+      const nome = clip.name.toLowerCase();
+      if (nome.includes("conduzir")) {
+        acaoConduzir = misturador.clipAction(clip);
+        acaoConduzir.setLoop(THREE.LoopOnce);
+        acaoConduzir.clampWhenFinished = true;
+      } else if (nome.includes("avancar")) {
+        acaoAvancar = misturador.clipAction(clip);
+        acaoAvancar.setLoop(THREE.LoopOnce);
+        acaoAvancar.clampWhenFinished = true;
+      } else if (nome.includes("dobrar")) {
+        acaoDobrar = misturador.clipAction(clip);
+        acaoDobrar.setLoop(THREE.LoopOnce);
+        acaoDobrar.clampWhenFinished = true;
+      } else if (nome.includes("farol")) {
+        acaoFarol = misturador.clipAction(clip);
+        acaoFarol.setLoop(THREE.LoopOnce);
+        acaoFarol.clampWhenFinished = true;
+        // Posicionar a animação do Blender já no estado aceso ao carregar
+        acaoFarol.time = clip.duration;
+        acaoFarol.paused = true;
+        acaoFarol.play();
       }
-    }
+    });
+
+    // Garantir que começa com o farol e lanterna acesos
+    atualizarEstadoVisualLuzes(true);
+    atualizarEstadoBotoes();
   },
   undefined,
   function (erro) {
@@ -116,6 +183,7 @@ window.addEventListener("ativar-modo-3d", () => {
 });
 
 // Raycaster (clicar diretamente nas peças 3D)
+// APAGAR ESTE BLOCO DO main.js:
 let raycaster = new THREE.Raycaster();
 let rato = new THREE.Vector2();
 
@@ -138,7 +206,9 @@ function pintarTrotinete(corHex) {
     quadro.material.color.set(corHex);
   } else {
     todasMalhas.forEach((m) => {
-      if (m.material) m.material.color.set(corHex);
+      if (m.material && m.material.name.includes("01")) {
+        m.material.color.set(corHex);
+      }
     });
   }
 }
@@ -148,64 +218,74 @@ document.getElementById("btn_cor_roxo").onclick = () => pintarTrotinete("#7E72BA
 document.getElementById("btn_cor_rosa").onclick = () => pintarTrotinete("#B03E78");
 document.getElementById("btn_cor_vermelho").onclick = () => pintarTrotinete("#dc2626");
 
-// Posições de Câmara
-function setCam(pos, target, btn) {
-  camara.position.set(...pos);
-  controlos.target.set(...target);
-  controlos.update();
-  document.querySelectorAll(".toolbar-grupo .mini-pill").forEach((b) => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+// --- Controlo Exclusivo das Animações (1 de cada vez + bloqueio durante execução) ---
+misturador.addEventListener("finished", () => {
+  animacaoEmCurso = false;
+  atualizarEstadoBotoes();
+});
+
+function dispararAnimacaoExclusiva(acao, estadoAtual, botao) {
+  if (!acao || animacaoEmCurso) return estadoAtual;
+
+  const novoEstado = !estadoAtual;
+  animacaoEmCurso = true;
+
+  if (botao) botao.classList.toggle("active", novoEstado);
+
+  if (novoEstado && acao.time === 0) {
+    acao.reset();
+  } else if (!novoEstado && acao.time === 0) {
+    acao.time = acao.getClip().duration;
+  }
+
+  acao.paused = false;
+  acao.timeScale = novoEstado ? 1 : -1;
+  acao.play();
+
+  atualizarEstadoBotoes();
+  return novoEstado;
 }
 
-document.getElementById("cam_geral").onclick = function () { setCam([2.2, 1.3, 2.2], [0, 0.55, 0], this); };
-document.getElementById("cam_guiador").onclick = function () { setCam([0.6, 1.3, 1.0], [0, 1.0, 0.35], this); };
-document.getElementById("cam_roda").onclick = function () { setCam([0.85, 0.4, 0.95], [0, 0.15, 0.4], this); };
+if (btnPlay) {
+  btnPlay.onclick = () => {
+    if (animacaoEmCurso || avancando || dobrada) return;
+    conduzindo = dispararAnimacaoExclusiva(acaoConduzir, conduzindo, btnPlay);
+  };
+}
 
-// Animações e Farol
-document.getElementById("btn_play").onclick = () => {
-  if (acaoDobrar) {
-    acaoDobrar.paused = false;
-    acaoDobrar.play();
-  }
-  if (acaoRodas) {
-    acaoRodas.paused = false;
-    acaoRodas.play();
-  }
-};
+if (btnAvancar) {
+  btnAvancar.onclick = () => {
+    if (animacaoEmCurso || conduzindo || dobrada) return;
+    avancando = dispararAnimacaoExclusiva(acaoAvancar, avancando, btnAvancar);
+  };
+}
 
-document.getElementById("btn_reverse").onclick = () => {
-  if (acaoDobrar) {
-    acaoDobrar.paused = false;
-    acaoDobrar.timeScale = -acaoDobrar.timeScale;
-    acaoDobrar.play();
-  }
-};
+if (btnDobrar) {
+  btnDobrar.onclick = () => {
+    if (animacaoEmCurso || conduzindo || avancando) return;
+    dobrada = dispararAnimacaoExclusiva(acaoDobrar, dobrada, btnDobrar);
+  };
+}
 
-let farolOn = false;
-document.getElementById("btn_farol").onclick = () => {
-  farolOn = !farolOn;
-  luzFarol.intensity = farolOn ? 30 : 0;
-  cena.background.set(farolOn ? "#1f1d2b" : "#ffffff");
-};
+if (btnFarol) {
+  btnFarol.onclick = () => {
+    if (animacaoEmCurso || conduzindo || avancando || dobrada) return;
 
-document.getElementById("btn_repor").onclick = () => {
-  todasMalhas.forEach((m) => {
-    const orig = materiaisOriginais.get(m.uuid);
-    if (orig) m.material = orig.clone();
-  });
-  if (acaoDobrar) {
-    acaoDobrar.stop();
-    acaoDobrar.timeScale = 1;
-  }
-  if (acaoRodas) {
-    acaoRodas.stop();
-    acaoRodas.timeScale = 1;
-  }
-  farolOn = false;
-  luzFarol.intensity = 0;
-  cena.background.set("#ffffff");
-  setCam([2.2, 1.3, 2.2], [0, 0.55, 0], document.getElementById("cam_geral"));
-};
+    farolAceso = !farolAceso;
+    atualizarEstadoVisualLuzes(farolAceso);
+
+    if (acaoFarol) {
+      animacaoEmCurso = true;
+      if (!farolAceso && acaoFarol.time === 0) {
+        acaoFarol.time = acaoFarol.getClip().duration;
+      }
+      acaoFarol.paused = false;
+      acaoFarol.timeScale = farolAceso ? 1 : -1;
+      acaoFarol.play();
+      atualizarEstadoBotoes();
+    }
+  };
+}
 
 // Loop de Renderização
 let relogio = new THREE.Clock();
