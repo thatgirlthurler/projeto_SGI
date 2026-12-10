@@ -208,15 +208,14 @@ document.getElementById("btn_repor").onclick = () => {
 };
 
 // Loop de Renderização
-let timer = new THREE.Timer();
+let relogio = new THREE.Clock();
 let delta = 0;
 let latencia_minima = 1 / 60;
 
 function animar() {
   requestAnimationFrame(animar);
 
-  timer.update();
-  delta += timer.getDelta();
+  delta += relogio.getDelta();
   if (delta < latencia_minima) return;
 
   misturador.update(Math.floor(delta / latencia_minima) * latencia_minima);
