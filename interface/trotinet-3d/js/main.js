@@ -182,24 +182,6 @@ window.addEventListener("ativar-modo-3d", () => {
   renderer.setSize(largura, altura);
 });
 
-// Raycaster (clicar diretamente nas peças 3D)
-// APAGAR ESTE BLOCO DO main.js:
-let raycaster = new THREE.Raycaster();
-let rato = new THREE.Vector2();
-
-menuCanvas.onclick = function (evento) {
-  const rect = menuCanvas.getBoundingClientRect();
-  rato.x = ((evento.clientX - rect.left) / rect.width) * 2 - 1;
-  rato.y = -((evento.clientY - rect.top) / rect.height) * 2 + 1;
-
-  raycaster.setFromCamera(rato, camara);
-  let intersetados = raycaster.intersectObjects(todasMalhas, true);
-
-  if (intersetados.length > 0) {
-    intersetados[0].object.material.color.setHex(Math.random() * 0xffffff);
-  }
-};
-
 // Mudar Cor
 function pintarTrotinete(corHex) {
   if (quadro && quadro.material) {
@@ -218,9 +200,18 @@ document.getElementById("btn_cor_roxo").onclick = () => pintarTrotinete("#7E72BA
 document.getElementById("btn_cor_rosa").onclick = () => pintarTrotinete("#B03E78");
 document.getElementById("btn_cor_vermelho").onclick = () => pintarTrotinete("#dc2626");
 
-// --- Controlo Exclusivo das Animações (1 de cada vez + bloqueio durante execução) ---
-misturador.addEventListener("finished", () => {
+// --- Controlo Exclusivo das Animações (1 de cada vez + Conduzir liberta no fim) ---
+misturador.addEventListener("finished", (evento) => {
   animacaoEmCurso = false;
+
+  // Se a animação que terminou foi "Conduzir", repõe o estado para não exigir 2.º clique
+  if (acaoConduzir && evento.action === acaoConduzir) {
+    conduzindo = false;
+    acaoConduzir.stop();
+    acaoConduzir.reset();
+    if (btnPlay) btnPlay.classList.remove("active");
+  }
+
   atualizarEstadoBotoes();
 });
 
@@ -248,8 +239,17 @@ function dispararAnimacaoExclusiva(acao, estadoAtual, botao) {
 
 if (btnPlay) {
   btnPlay.onclick = () => {
-    if (animacaoEmCurso || avancando || dobrada) return;
-    conduzindo = dispararAnimacaoExclusiva(acaoConduzir, conduzindo, btnPlay);
+    if (animacaoEmCurso || avancando || dobrada || !acaoConduzir) return;
+    conduzindo = true;
+    animacaoEmCurso = true;
+    btnPlay.classList.add("active");
+
+    acaoConduzir.reset();
+    acaoConduzir.paused = false;
+    acaoConduzir.timeScale = 1;
+    acaoConduzir.play();
+
+    atualizarEstadoBotoes();
   };
 }
 
