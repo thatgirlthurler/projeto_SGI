@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador dos modelos 3D</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #003140; }
+    button { margin: 0 8px 8px 0; padding: 8px 14px; }
+  </style>
+</head>
+<body>
+  <h1>Gerador dos modelos 3D</h1>
+  <p>Descarrega o .glb de cada trotinete, construído em modelos.js. Guarda-o na pasta <code>interface/blender/v2</code>. Também abre no Blender (File, Import, glTF 2.0).</p>
+  <div id="lista"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import { MODELOS, exportar } from "./modelos.js";
+
+    Object.keys(MODELOS).forEach((nome) => {
+      const btn = document.createElement("button");
+      btn.textContent = `${nome}.glb`;
+      btn.onclick = async () => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([await exportar(nome)], { type: "model/gltf-binary" }));
+        link.download = `${nome}.glb`;
+        link.click();
+      };
+      document.getElementById("lista").appendChild(btn);
+    });
+  </script>
+</body>
+</html>

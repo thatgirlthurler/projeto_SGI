@@ -1,19 +1,18 @@
-const listaAcessorios = [
+import { criarLinha } from "./layout-linhas.js";
+
+
+export const listaAcessorios = [
   {
     id: "capacete-urbano",
-<<<<<<< HEAD
-    descricao: "Capacete com luz traseira LED integrada e ajuste universal.",
     categoria: "Acessório",
-    descricao: "Capacete leve com luz traseira LED integrada, boa ventilação e ajuste universal.",
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
-    nome: "Capacete Urbano LED<br>SEGWAY-NINEBOT Pro",
+    descricao: "Capacete inteligente com luz traseira LED, aviso de travagem e deteção de quedas com alerta SOS.",
+    nome: "Capacete Urbano<br>Livall C20 Preto (Tamanho M)",
     precoTexto: "45€",
     precoValor: 45,
     imagens: [
-      "./img/capacete.png",
-      "./img/capacete-lado.png",
-      "./img/capacete-tras.png"
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1505-1.jpg",
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1520-1.jpg",
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1520-2.jpg"
     ],
     link: "./acessorio-detalhe.html?item=capacete-urbano",
     svgFallback: `
@@ -25,19 +24,15 @@ const listaAcessorios = [
   },
   {
     id: "cadeado-aco",
-<<<<<<< HEAD
-    descricao: "Cadeado dobrável de aço temperado com 85 cm de comprimento.",
     categoria: "Acessório",
-    descricao: "Cadeado dobrável em aço temperado, com revestimento que protege a pintura da trotinete.",
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
-    nome: "Cadeado Dobrável<br>Alta Segurança trotiNET",
-    precoTexto: "30€",
-    precoValor: 30,
+    descricao: "Cadeado dobrável com fecho por chave e nível de segurança ABUS 8/15, ideal para paragens curtas na cidade.",
+    nome: "Cadeado Dobrável<br>Alta Segurança ABUS Bordo",
+    precoTexto: "59€",
+    precoValor: 59,
     imagens: [
-      "./img/cadeado.png",
-      "./img/cadeado-aberto.png",
-      "./img/cadeado-suporte.png"
+      "https://contents.mediadecathlon.com/p1830864/k$00c975cc3be0cb5d427edd7679d09196/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/p575453/k$4082624f5617dbaacbf2f9b5f1f493c6/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/p575444/k$3c4c2e220c1e4b60d71bac5eabfe2f73/picture.jpg?format=auto&f=1920x0"
     ],
     link: "./acessorio-detalhe.html?item=cadeado-aco",
     svgFallback: `
@@ -50,19 +45,15 @@ const listaAcessorios = [
   },
   {
     id: "bolsa-guiador",
-<<<<<<< HEAD
-    descricao: "Bolsa impermeável de 3 litros com fixação ao guiador.",
     categoria: "Acessório",
-    descricao: "Bolsa impermeável de 3 litros para levares telemóvel, chaves e carregador no guiador.",
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
-    nome: "Bolsa Impermeável<br>de Guiador 3L",
+    descricao: "Bolsa de guiador preta, impermeável e com 4 litros de capacidade, para trotinete e bicicleta.",
+    nome: "Bolsa Impermeável<br>de Guiador 4L Preta",
     precoTexto: "25€",
     precoValor: 25,
     imagens: [
-      "./img/bolsa.png",
-      "./img/bolsa-interior.png",
-      "./img/bolsa-montada.png"
+      "https://contents.mediadecathlon.com/m38378977/k$dded33c6fac278198292387650ae9dfc/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/m38378731/k$404d3b64b909aece4a9ff260f865ade1/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/m38378876/k$13ff554dbea384ea22c4e7209d882e46/picture.jpg?format=auto&f=1920x0"
     ],
     link: "./acessorio-detalhe.html?item=bolsa-guiador",
     svgFallback: `
@@ -76,79 +67,8 @@ const listaAcessorios = [
 
 const grelhaAcessorios = document.getElementById("grelha-acessorios");
 
-function adicionarAcessorioAoCarrinho(nomeLimpo, precoValor, botaoEl) {
-  let itens = [];
-  try {
-    itens = JSON.parse(localStorage.getItem("trotinet_itens") || "[]");
-  } catch {
-    itens = [];
-  }
-
-  itens.push({ nome: nomeLimpo, preco: precoValor });
-  localStorage.setItem("trotinet_itens", JSON.stringify(itens));
-
-  const badge = document.getElementById("cart-count");
-  if (badge) badge.textContent = itens.length;
-
-  const card = botaoEl.closest(".card-trotinete");
-  let msg = card.querySelector(".msg-carrinho-sucesso");
-  if (!msg) {
-    msg = document.createElement("div");
-    msg.className = "msg-carrinho-sucesso";
-    card.insertBefore(msg, botaoEl);
-  }
-  msg.textContent = "produto adicionado ao carrinho";
-  msg.classList.add("visivel");
-
-  clearTimeout(msg._timer);
-  msg._timer = setTimeout(() => {
-    msg.classList.remove("visivel");
-  }, 2200);
+if (grelhaAcessorios) {
+  listaAcessorios.forEach((item) => {
+    grelhaAcessorios.appendChild(criarLinha(item));
+  });
 }
-
-listaAcessorios.forEach((item) => {
-  let indice = 0;
-  const nomeLimpo = item.nome.replace("<br>", " ");
-
-  const card = document.createElement("article");
-  card.className = "card-trotinete";
-  card.innerHTML = `
-    <div class="card-box-branca">
-      <a href="${item.link}" class="card-img-link" title="Ver mais fotos">
-        <img src="${item.imagens[0]}" alt="${nomeLimpo}">
-      </a>
-      <button type="button" class="seta-card" title="Próxima foto">›</button>
-    </div>
-    <a href="${item.link}" class="card-nome">${item.nome}</a>
-    <span class="card-preco" style="margin-bottom: 12px;">${item.precoTexto}</span>
-    <button type="button" class="btn-carrinho-roxo">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-      </svg>
-      adicionar ao carrinho
-    </button>
-  `;
-
-  const imgBox = card.querySelector(".card-img-link");
-  const imgEl = card.querySelector("img");
-
-  imgEl.onerror = () => {
-    imgBox.innerHTML = item.svgFallback;
-  };
-
-  const btnSeta = card.querySelector(".seta-card");
-  btnSeta.onclick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    indice = (indice + 1) % item.imagens.length;
-    if (imgEl && imgEl.parentNode) {
-      imgEl.src = item.imagens[indice];
-    }
-  };
-
-  const btnAdd = card.querySelector(".btn-carrinho-roxo");
-  btnAdd.onclick = () => adicionarAcessorioAoCarrinho(nomeLimpo, item.precoValor, btnAdd);
-
-  grelhaAcessorios.appendChild(card);
-});
