@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trotiNET | Trotinetes</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="./trotinetes.html" class="nav-logo" title="Trotinetes">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18h9l-2-11h-3"/><path d="M12 7h4"/><path d="M11 21l2-3"/>
+      </svg>
+    </a>
+      <a href="./acessorios.html" class="icon-btn" title="Acessórios">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a8 8 0 0 0-8 8v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3a8 8 0 0 0-8-8Z"/>
+          <path d="M4 13h16"/><path d="M8 16l2 4h4l2-4"/>
+        </svg>
+      </a>
+    </div>
+
+    <a href="./index.html" class="brand-title">troti<span>NET</span></a>
+
+    <div class="nav-actions">
+      <button id="btn-gostos" class="icon-btn" title="Abrir Gostos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/>
+        </svg>
+        <span id="gostos-count" class="nav-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-menu" class="icon-btn" title="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <aside id="side-drawer" class="side-drawer">
+    <button id="btn-fechar-menu" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">troti<span>NET</span></h2>
+    <nav class="drawer-links">
+      <a href="./trotinetes.html" class="drawer-btn">Trotinetes</a>
+      <a href="./acessorios.html" class="drawer-btn">Acessórios</a>
+      <a href="./configurador.html" class="drawer-btn">Configurador 3D</a>
+      <a href="./sobre.html" class="drawer-btn">Sobre nós</a>
+    </nav>
+  </aside>
+
+  <aside id="gostos-drawer" class="side-drawer gostos-drawer">
+    <button id="btn-fechar-gostos" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">Gostos</h2>
+    <div class="gostos-conteudo">
+      <h3 class="gostos-seccao">Trotinetes</h3>
+      <ul id="gostos-trotinetes" class="gostos-lista"></ul>
+      <h3 class="gostos-seccao">Acessórios</h3>
+      <ul id="gostos-acessorios" class="gostos-lista"></ul>
+    </div>
+    <div class="gostos-footer">
+      <p id="gostos-ajuda" class="gostos-ajuda">Seleciona duas ou mais trotinetes para as comparar.</p>
+      <button type="button" id="btn-comparar" class="drawer-btn btn-comparar" disabled>Comparar</button>
+      <button type="button" id="btn-limpar-gostos" class="drawer-btn">Limpar gostos</button>
+    </div>
+  </aside>
+
+  <main class="main-catalogo">
+    <h1 class="titulo-secao">Trotinetes</h1>
+    <section id="grelha-produtos" class="lista-linhas" data-layout="linhas"></section>
+
+  </main>
+
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module" src="./js/catalogo.js"></script>
+</body>
+</html>

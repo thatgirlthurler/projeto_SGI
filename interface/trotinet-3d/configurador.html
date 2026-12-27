@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trotiNET | Configurador 3D</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="./trotinetes.html" class="nav-logo" title="Trotinetes">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>
+        <path d="M7.5 18h9l-2-11h-3"/><path d="M12 7h4"/><path d="M11 21l2-3"/>
+      </svg>
+    </a>
+      <a href="./acessorios.html" class="icon-btn" title="Acessórios">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a8 8 0 0 0-8 8v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3a8 8 0 0 0-8-8Z"/>
+          <path d="M4 13h16"/><path d="M8 16l2 4h4l2-4"/>
+        </svg>
+      </a>
+    </div>
+
+    <a href="./index.html" class="brand-title">troti<span>NET</span></a>
+
+    <div class="nav-actions">
+      <button id="btn-gostos" class="icon-btn" title="Abrir Gostos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/>
+        </svg>
+        <span id="gostos-count" class="nav-badge">0</span>
+      </button>
+
+      <button id="btn-abrir-menu" class="icon-btn" title="Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#003140" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <aside id="side-drawer" class="side-drawer">
+    <button id="btn-fechar-menu" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">troti<span>NET</span></h2>
+    <nav class="drawer-links">
+      <a href="./trotinetes.html" class="drawer-btn">Trotinetes</a>
+      <a href="./acessorios.html" class="drawer-btn">Acessórios</a>
+      <a href="./configurador.html" class="drawer-btn">Configurador 3D</a>
+      <a href="./sobre.html" class="drawer-btn">Sobre nós</a>
+    </nav>
+  </aside>
+
+  <aside id="gostos-drawer" class="side-drawer gostos-drawer">
+    <button id="btn-fechar-gostos" class="close-drawer">✕</button>
+    <h2 class="drawer-brand">Gostos</h2>
+    <div class="gostos-conteudo">
+      <h3 class="gostos-seccao">Trotinetes</h3>
+      <ul id="gostos-trotinetes" class="gostos-lista"></ul>
+      <h3 class="gostos-seccao">Acessórios</h3>
+      <ul id="gostos-acessorios" class="gostos-lista"></ul>
+    </div>
+    <div class="gostos-footer">
+      <p id="gostos-ajuda" class="gostos-ajuda">Seleciona duas ou mais trotinetes para as comparar.</p>
+      <button type="button" id="btn-comparar" class="drawer-btn btn-comparar" disabled>Comparar</button>
+      <button type="button" id="btn-limpar-gostos" class="drawer-btn">Limpar gostos</button>
+    </div>
+  </aside>
+
+  <main class="cfg-container">
+    <aside class="cfg-painel">
+      <h1 class="cfg-titulo">Configurador 3D</h1>
+
+      <section class="cfg-bloco">
+        <h2>Trotinete</h2>
+        <div id="cfg-lista" class="cfg-lista"></div>
+      </section>
+
+      <section class="cfg-bloco">
+        <h2>Ambiente</h2>
+        <div class="cfg-ambiente">
+          <button type="button" class="mini-pill" data-ambiente="dia">Dia</button>
+          <button type="button" class="mini-pill" data-ambiente="tarde">Fim de tarde</button>
+          <button type="button" class="mini-pill" data-ambiente="noite">Noite</button>
+        </div>
+      </section>
+
+      <section class="cfg-bloco">
+        <h2>Cor</h2>
+        <div class="cfg-cores">
+          <button type="button" id="btn_cor_preto" class="dot" style="background:#18181b;" title="Preto"></button>
+          <button type="button" id="btn_cor_azul" class="dot" style="background:#003140;" title="Azul trotiNET"></button>
+          <button type="button" id="btn_cor_menta" class="dot" style="background:#C3E5DC;" title="Menta"></button>
+          <button type="button" id="btn_cor_areia" class="dot" style="background:#D4AB7C;" title="Areia"></button>
+        </div>
+      </section>
+
+      <section class="cfg-bloco">
+        <h2>Ações</h2>
+        <div class="cfg-acoes">
+          <button type="button" id="btn_play" class="mini-pill">Virar</button>
+          <button type="button" id="btn_avancar" class="mini-pill">Conduzir</button>
+          <button type="button" id="btn_dobrar" class="mini-pill">Dobrar</button>
+          <button type="button" id="btn_farol" class="mini-pill">Farol</button>
+          <button type="button" id="btn_parar" class="mini-pill" >Parar</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="cfg-palco">
+      <div id="modo-3d" class="modo-3d cfg-viewport">
+        <canvas id="meuCanvas"></canvas>
+      </div>
+      <div class="cfg-info">
+        <strong id="cfg-nome"></strong>
+        <span id="cfg-preco"></span>
+        <a id="cfg-link" href="./produto.html" class="link-ver-mais">Ver detalhes</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/configurador.js"></script>
+</body>
+</html>
