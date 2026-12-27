@@ -1,3 +1,5 @@
+import { ligarBotaoGosto } from "./gostos.js";
+
 // Layout em "linhas" (imagem de um lado, texto do outro, alternando) usado
 // nas páginas trotinetes.html e acessorios.html.
 export function criarLinha(item) {
@@ -13,6 +15,7 @@ export function criarLinha(item) {
         <img src="${item.imagens[0]}" alt="${nomeLimpo}">
       </a>
       <button type="button" class="seta-card seta-card-dir" title="Próxima imagem">›</button>
+      <button type="button" class="btn-gosto"></button>
     </div>
     <div class="linha-info">
       <a href="${item.link}" class="linha-nome">${item.nome}</a>
@@ -20,6 +23,8 @@ export function criarLinha(item) {
       <span class="linha-preco">${item.precoTexto}</span>
     </div>
   `;
+
+  ligarBotaoGosto(linha.querySelector(".btn-gosto"), item.id);
 
   const imgBox = linha.querySelector(".card-img-link");
   const imgEl = linha.querySelector("img");

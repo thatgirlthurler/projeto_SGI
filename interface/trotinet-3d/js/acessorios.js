@@ -4,16 +4,15 @@ import { criarLinha } from "./layout-linhas.js";
 export const listaAcessorios = [
   {
     id: "capacete-urbano",
-    descricao: "Capacete com luz traseira LED integrada e ajuste universal.",
     categoria: "Acessório",
-    descricao: "Capacete leve com luz traseira LED integrada, boa ventilação e ajuste universal.",
-    nome: "Capacete Urbano LED<br>SEGWAY-NINEBOT Pro",
+    descricao: "Capacete inteligente com luz traseira LED, aviso de travagem e deteção de quedas com alerta SOS.",
+    nome: "Capacete Urbano<br>Livall C20 Preto (Tamanho M)",
     precoTexto: "45€",
     precoValor: 45,
     imagens: [
-      "./img/capacete.png",
-      "./img/capacete-lado.png",
-      "./img/capacete-tras.png"
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1505-1.jpg",
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1520-1.jpg",
+      "https://static.fnac-static.com/multimedia/Images/PT/NR/d9/d6/99/10082009/1520-2.jpg"
     ],
     link: "./acessorio-detalhe.html?item=capacete-urbano",
     svgFallback: `
@@ -25,16 +24,15 @@ export const listaAcessorios = [
   },
   {
     id: "cadeado-aco",
-    descricao: "Cadeado dobrável de aço temperado com 85 cm de comprimento.",
     categoria: "Acessório",
-    descricao: "Cadeado dobrável em aço temperado, com revestimento que protege a pintura da trotinete.",
-    nome: "Cadeado Dobrável<br>Alta Segurança trotiNET",
-    precoTexto: "30€",
-    precoValor: 30,
+    descricao: "Cadeado dobrável com fecho por chave e nível de segurança ABUS 8/15, ideal para paragens curtas na cidade.",
+    nome: "Cadeado Dobrável<br>Alta Segurança ABUS Bordo",
+    precoTexto: "59€",
+    precoValor: 59,
     imagens: [
-      "./img/cadeado.png",
-      "./img/cadeado-aberto.png",
-      "./img/cadeado-suporte.png"
+      "https://contents.mediadecathlon.com/p1830864/k$00c975cc3be0cb5d427edd7679d09196/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/p575453/k$4082624f5617dbaacbf2f9b5f1f493c6/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/p575444/k$3c4c2e220c1e4b60d71bac5eabfe2f73/picture.jpg?format=auto&f=1920x0"
     ],
     link: "./acessorio-detalhe.html?item=cadeado-aco",
     svgFallback: `
@@ -47,16 +45,15 @@ export const listaAcessorios = [
   },
   {
     id: "bolsa-guiador",
-    descricao: "Bolsa impermeável de 3 litros com fixação ao guiador.",
     categoria: "Acessório",
-    descricao: "Bolsa impermeável de 3 litros para levares telemóvel, chaves e carregador no guiador.",
-    nome: "Bolsa Impermeável<br>de Guiador 3L",
+    descricao: "Bolsa de guiador preta, impermeável e com 4 litros de capacidade, para trotinete e bicicleta.",
+    nome: "Bolsa Impermeável<br>de Guiador 4L Preta",
     precoTexto: "25€",
     precoValor: 25,
     imagens: [
-      "./img/bolsa.png",
-      "./img/bolsa-interior.png",
-      "./img/bolsa-montada.png"
+      "https://contents.mediadecathlon.com/m38378977/k$dded33c6fac278198292387650ae9dfc/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/m38378731/k$404d3b64b909aece4a9ff260f865ade1/picture.jpg?format=auto&f=1920x0",
+      "https://contents.mediadecathlon.com/m38378876/k$13ff554dbea384ea22c4e7209d882e46/picture.jpg?format=auto&f=1920x0"
     ],
     link: "./acessorio-detalhe.html?item=bolsa-guiador",
     svgFallback: `

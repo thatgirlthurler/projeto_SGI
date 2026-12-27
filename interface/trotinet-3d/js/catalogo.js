@@ -1,12 +1,13 @@
 import { listaAcessorios } from "./acessorios.js";
 import { criarLinha } from "./layout-linhas.js";
+import { ligarBotaoGosto } from "./gostos.js";
 
 // =====================================================================
 //  CATÁLOGO DE TROTINETES
 //  Cada produto tem os seus próprios dados. Para mudar a página de
 //  detalhe (produto.html?modelo=ID) basta editar aqui.
 //
-//  modelo3d -> (opcional) ficheiro .gltf deste produto no configurador 3D;
+//  modelo3d -> (opcional) ficheiro .glb deste produto no configurador 3D;
 //              sem isto usa o modelo por defeito
 //  destaque -> true = aparece também no index ("Trotinetes em destaque");
 //              sem isto, só aparece em trotinetes.html
@@ -15,18 +16,19 @@ import { criarLinha } from "./layout-linhas.js";
 //  nomeCurto -> nome na página trotinetes.html (sem "Trotinete Elétrica")
 //  descricao -> frase curta na página trotinetes.html
 //  titulo  -> título grande da página de detalhe, aceita <br>
-//  preco   -> número (sem €), usado no carrinho e no total
+//  preco   -> número (sem €), usado nos cartões, nos gostos e na comparação
 //  imagens -> miniaturas e foto principal (por esta ordem)
-//  specs   -> lista de características (aceita <strong>)
+//  specs   -> lista de características (aceita <strong>). O <strong>Título:</strong>
+//              decide em que linha da comparação aparecem (ver comparar.js)
 // =====================================================================
 
-export const MODELO_3D_PADRAO = "../blender/trotinete.gltf";
+export const MODELO_3D_PADRAO = "../blender/v2/segway.glb";
 
 export const produtos = [
   {
     id: "segway-e3",
     destaque: true,
-    modelo3d: "../blender/trotinete.gltf",
+    modelo3d: "../blender/v2/segway.glb",
     nomeCurto: "SEGWAY-NINEBOT E3",
     descricao: "Uma trotinete elétrica de visual sóbrio, com guiador reto e plataforma para os pés.",
     nome: "Trotinete Elétrica<br>SEGWAY-NINEBOT E3",
@@ -50,7 +52,7 @@ export const produtos = [
   {
     id: "ausom-l2",
     destaque: true,
-    modelo3d: "../blender/trotinete_ausom.gltf",
+    modelo3d: "../blender/v2/ausom.glb",
     nomeCurto: "Ausom L2 Max",
     descricao: "Uma trotinete elétrica com pneus robustos e uma plataforma larga para os pés.",
     nome: "Trotinete Elétrica<br>Ausom L2 Max",
@@ -63,17 +65,17 @@ export const produtos = [
       "https://www.worten.pt/i/d16220a1ad9b04ebba17b1a58131626ba898cbe0"
     ],
     specs: [
-      "<strong>Desempenho:</strong> (editar) potência do motor, velocidade máxima e inclinação.",
-      "<strong>Autonomia e Bateria:</strong> (editar) capacidade da bateria e autonomia.",
-      "<strong>Rodas e Tração:</strong> (editar) tamanho e tipo de pneus.",
-      "<strong>Segurança e Iluminação:</strong> (editar) travões e luzes.",
-      "<strong>Design e Resistência:</strong> (editar) peso, carga máxima e proteção IP."
+      "<strong>Desempenho:</strong> Motor traseiro sem escovas de 1000 W, velocidade até 50 km/h e inclinação até 46% (indicada pelo fabricante).",
+      "<strong>Autonomia e Bateria:</strong> Bateria de 48 V e 998,4 Wh, com autonomia até 90 km (indicada pelo fabricante).",
+      "<strong>Rodas e Tração:</strong> Pneus tubeless (sem câmara de ar) de 10 x 3\" e suspensão dianteira e traseira ajustável.",
+      "<strong>Segurança e Iluminação:</strong> Travões de disco mecânicos com travão motor eletrónico, luz LED, luz de travão e piscas. Bloqueio por cartão NFC ou código.",
+      "<strong>Design e Resistência:</strong> Dobrável, ecrã LCD a cores de 4,5\", peso de 30 kg, carga máxima de 130 kg e proteção IP54."
     ]
   },
   {
     id: "GOODIS-GO",
     destaque: true,
-    modelo3d: "../blender/trotinete_goodis.gltf",
+    modelo3d: "../blender/v2/goodis.glb",
     nomeCurto: "GOODIS GO 8.5'",
     descricao: "Uma trotinete elétrica de 8.5'' com motor de 350 W a 450 W e autonomia até 25 km.",
     nome: "Trotinete Elétrica GOODIS GO 8.5'<br>(350 W - 450 W - Autonomia: 25 Km)",
@@ -86,16 +88,16 @@ export const produtos = [
       "https://www.worten.pt/i/cc7f4adcd7beaefa34afb35ce0249ef10903aad4"
     ],
     specs: [
-      "<strong>Desempenho:</strong> (editar) potência do motor, velocidade máxima e inclinação.",
-      "<strong>Autonomia e Bateria:</strong> (editar) capacidade da bateria e autonomia.",
-      "<strong>Rodas e Tração:</strong> (editar) tamanho e tipo de pneus.",
-      "<strong>Segurança e Iluminação:</strong> (editar) travões e luzes.",
-      "<strong>Design e Resistência:</strong> (editar) peso, carga máxima e proteção IP."
+      "<strong>Desempenho:</strong> Motor de 350 W (450 W máx.).",
+      "<strong>Autonomia e Bateria:</strong> Autonomia até 25 km.",
+      "<strong>Rodas e Tração:</strong> Rodas de 8,5\".",
+      "<strong>Segurança e Iluminação:</strong> Travão de disco traseiro com manete no guiador, luz dianteira, luz traseira e refletores laterais.",
+      "<strong>Design e Resistência:</strong> Dobrável, com guarda-lamas nas duas rodas e descanso lateral."
     ]
   },
   {
     id: "trotine-xiomi",
-    modelo3d: "../blender/trotinete_xiaomi.gltf",
+    modelo3d: "../blender/v2/xiaomi.glb",
     nome: "Trotinete Elétrica XIAOMI 6",
     titulo: "Trotinete Elétrica XIAOMI 6",
     descricao: "Trotinete Elétrica XIAOMI 6 (400 W - Autonomia: 45 Km - Preto)",
@@ -118,7 +120,7 @@ export const produtos = [
   },
   {
     id: "trotinete-navee",
-    modelo3d: "../blender/trotinete_navee.gltf",
+    modelo3d: "../blender/v2/navee.glb",
     nome: "Trotinete Elétrica NAVEE G5",
     titulo: "Trotinete Elétrica NAVEE G5",
     descricao: "Trotinete Elétrica NAVEE G5 (800 W - Autonomia: 45 Km)",
@@ -141,7 +143,7 @@ export const produtos = [
   },
   {
     id: "trotinete-kukirin",
-    modelo3d: "../blender/trotinete_kukirin.gltf",
+    modelo3d: "../blender/v2/kukirin.glb",
     nome: "Trotinete Elétrica KUKIRIN G2 Pro",
     titulo: "Trotinete Elétrica KUKIRIN G2 Pro",
     descricao: "Trotinete elétrica com motor de 600W, autonomia até 55 km, pneus off-road de 9 polegadas, suspensão dupla, travões de disco e assento amovível",
@@ -166,12 +168,17 @@ export function obterProdutoPorId(id) {
   return produtos.find((p) => p.id === id) || produtos[0];
 }
 
+// Nome sem "Trotinete Elétrica", para a comparação e para o mostruário
+export function nomeCurto(item) {
+  return item.nomeCurto || item.nome.replace(/<br>/g, " ").replace(/^Trotinete Elétrica\s+/, "");
+}
+
 export function linkProduto(item) {
   return `./produto.html?modelo=${item.id}`;
 }
 
 // ----- Cartões do index.html (só correm se as grelhas existirem na página) -----
-function criarCard({ nome, precoTexto, imagens, link, svgFallback }) {
+function criarCard({ id, nome, precoTexto, imagens, link, svgFallback }) {
   let indice = 0;
   const nomeLimpo = nome.replace(/<br>/g, " ");
 
@@ -184,10 +191,13 @@ function criarCard({ nome, precoTexto, imagens, link, svgFallback }) {
         <img src="${imagens[0]}" alt="${nomeLimpo}">
       </a>
       <button type="button" class="seta-card" title="Próxima imagem">›</button>
+      <button type="button" class="btn-gosto"></button>
     </div>
     <a href="${link}" class="card-nome">${nome}</a>
     <span class="card-preco">${precoTexto}</span>
   `;
+
+  ligarBotaoGosto(card.querySelector(".btn-gosto"), id);
 
   const imgBox = card.querySelector(".card-img-link");
   const imgEl = card.querySelector("img");
@@ -220,6 +230,7 @@ if (grelha) {
 
   lista.forEach((item) => {
     const dados = {
+      id: item.id,
       nome: item.nome,
       descricao: item.descricao,
       precoTexto: `${item.preco}€`,

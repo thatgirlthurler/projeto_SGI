@@ -1,5 +1,6 @@
 import { obterProdutoPorId, MODELO_3D_PADRAO } from "./catalogo.js";
-import { adicionarAoCarrinho } from "./ui.js";
+import { ligarBotaoGosto } from "./gostos.js";
+import { preencherDescubra } from "./descubra.js";
 
 // --- 1. Descobrir qual o produto pelo URL (?modelo=...) ---
 const params = new URLSearchParams(window.location.search);
@@ -83,24 +84,8 @@ if (btnAtivar3D) {
 selecionarFoto(0);
 atualizarModelo3D();
 
-// --- 4. Adicionar ao carrinho (usa o nome e preço do produto atual) ---
-const btnAddCart = document.getElementById("btn-add-cart");
-const precoBox = document.querySelector(".preco-box");
-let timerMensagem = null;
+// --- 4. Botão de gostar do produto atual ---
+ligarBotaoGosto(document.getElementById("btn-gosto"), produto.id, true);
 
-btnAddCart.addEventListener("click", () => {
-  adicionarAoCarrinho(nomeLimpo, produto.preco);
-
-  let msgEl = document.getElementById("msg-carrinho-sucesso");
-  if (!msgEl) {
-    msgEl = document.createElement("div");
-    msgEl.id = "msg-carrinho-sucesso";
-    msgEl.className = "msg-carrinho-sucesso";
-    precoBox.parentNode.insertBefore(msgEl, precoBox);
-  }
-  msgEl.textContent = "produto adicionado ao carrinho";
-  msgEl.classList.add("visivel");
-
-  clearTimeout(timerMensagem);
-  timerMensagem = setTimeout(() => msgEl.classList.remove("visivel"), 2500);
-});
+// --- 5. Lista "Descubra mais" com os outros produtos ---
+preencherDescubra(produto.id);

@@ -1,116 +1,126 @@
+import { produtos, linkProduto } from "./catalogo.js";
+import { listaAcessorios } from "./acessorios.js";
+import { obterGostos, alternarGosto, limparGostos, aoMudarGostos } from "./gostos.js";
+import { abrirComparacao } from "./comparar.js";
+
 // --- 1. Menu Lateral de Navegação ---
 const btnAbrirMenu = document.getElementById("btn-abrir-menu");
 const btnFecharMenu = document.getElementById("btn-fechar-menu");
 const sideDrawer = document.getElementById("side-drawer");
 const overlay = document.getElementById("menu-overlay");
 
-// --- 2. Gaveta do Carrinho ---
-const btnAbrirCarrinho = document.getElementById("btn-carrinho");
-const btnFecharCarrinho = document.getElementById("btn-fechar-carrinho");
-const cartDrawer = document.getElementById("cart-drawer");
-const cartCountEl = document.getElementById("cart-count");
-const cartItemsList = document.getElementById("cart-items-list");
-const cartTotalValor = document.getElementById("cart-total-valor");
-const btnLimparCarrinho = document.getElementById("btn-limpar-carrinho");
+// --- 2. Painel dos Gostos ---
+const btnAbrirGostos = document.getElementById("btn-gostos");
+const btnFecharGostos = document.getElementById("btn-fechar-gostos");
+const gostosDrawer = document.getElementById("gostos-drawer");
+const gostosCount = document.getElementById("gostos-count");
+const listaTrotinetesEl = document.getElementById("gostos-trotinetes");
+const listaAcessoriosEl = document.getElementById("gostos-acessorios");
+const ajudaComparar = document.getElementById("gostos-ajuda");
+const btnComparar = document.getElementById("btn-comparar");
+const btnLimparGostos = document.getElementById("btn-limpar-gostos");
 
 function fecharTudo() {
-  if (sideDrawer) sideDrawer.classList.remove("aberto");
-  if (cartDrawer) cartDrawer.classList.remove("aberto");
-  if (overlay) overlay.classList.remove("aberto");
+  sideDrawer.classList.remove("aberto");
+  gostosDrawer.classList.remove("aberto");
+  overlay.classList.remove("aberto");
 }
 
-if (btnAbrirMenu) {
-  btnAbrirMenu.onclick = () => {
-    fecharTudo();
-    if (sideDrawer) sideDrawer.classList.add("aberto");
-    if (overlay) overlay.classList.add("aberto");
-  };
+function abrirPainel(painel) {
+  fecharTudo();
+  painel.classList.add("aberto");
+  overlay.classList.add("aberto");
 }
 
-if (btnAbrirCarrinho) {
-  btnAbrirCarrinho.onclick = () => {
-    fecharTudo();
-    renderizarCarrinho();
-    if (cartDrawer) cartDrawer.classList.add("aberto");
-    if (overlay) overlay.classList.add("aberto");
-  };
-}
+btnAbrirMenu.onclick = () => abrirPainel(sideDrawer);
+btnAbrirGostos.onclick = () => abrirPainel(gostosDrawer);
+btnFecharMenu.onclick = fecharTudo;
+btnFecharGostos.onclick = fecharTudo;
+overlay.onclick = fecharTudo;
 
-if (btnFecharMenu) btnFecharMenu.onclick = fecharTudo;
-if (btnFecharCarrinho) btnFecharCarrinho.onclick = fecharTudo;
-if (overlay) overlay.onclick = fecharTudo;
+// --- 3. Lista de Gostos e escolha das trotinetes a comparar ---
+const paraComparar = new Set(); // ids das trotinetes selecionadas
 
-// --- 3. Gestão de Itens no Carrinho ---
-function obterCarrinho() {
-  try {
-    return JSON.parse(localStorage.getItem("trotinet_itens") || "[]");
-  } catch {
-    return [];
+function criarItem({ id, nome, precoTexto, imagem, link }, comparavel) {
+  const nomeLimpo = nome.replace(/<br>/g, " ");
+  const item = document.createElement("li");
+  item.className = "gosto-item";
+  item.innerHTML = `
+    <img src="${imagem}" alt="">
+    <div class="gosto-info">
+      <a href="${link}" class="gosto-nome">${nomeLimpo}</a>
+      <span>${precoTexto}</span>
+      ${comparavel ? '<label class="gosto-comparar"><input type="checkbox"> Comparar</label>' : ""}
+    </div>
+    <button type="button" class="btn-remover-item" title="Remover dos gostos">✕</button>
+  `;
+  item.querySelector(".btn-remover-item").setAttribute("aria-label", `Remover ${nomeLimpo} dos gostos`);
+  item.querySelector(".btn-remover-item").onclick = () => alternarGosto(id);
+
+  if (comparavel) {
+    const caixa = item.querySelector("input");
+    caixa.checked = paraComparar.has(id);
+    caixa.onchange = () => {
+      if (caixa.checked) paraComparar.add(id);
+      else paraComparar.delete(id);
+      atualizarComparar();
+    };
   }
+  return item;
 }
 
-function guardarCarrinho(itens) {
-  localStorage.setItem("trotinet_itens", JSON.stringify(itens));
-  atualizarBadge();
-  renderizarCarrinho();
-}
-
-// Usada pela página de produto (produto.js)
-export function adicionarAoCarrinho(nome, preco) {
-  const itens = obterCarrinho();
-  itens.push({ nome, preco });
-  guardarCarrinho(itens);
-}
-
-function atualizarBadge() {
-  const itens = obterCarrinho();
-  if (cartCountEl) {
-    cartCountEl.textContent = itens.length;
-  }
-}
-
-function renderizarCarrinho() {
-  if (!cartItemsList || !cartTotalValor) return;
-  const itens = obterCarrinho();
-  cartItemsList.innerHTML = "";
-
+function preencherLista(el, itens, comparavel, textoVazio) {
   if (itens.length === 0) {
-    cartItemsList.innerHTML = '<p class="cart-vazio">O teu carrinho está vazio.</p>';
-    cartTotalValor.textContent = "0€";
+    el.innerHTML = `<li class="gostos-vazio">${textoVazio}</li>`;
     return;
   }
-
-  let total = 0;
-  itens.forEach((item, index) => {
-    total += item.preco;
-    const row = document.createElement("div");
-    row.className = "cart-item-row";
-    row.innerHTML = `
-      <div>
-        <strong>${item.nome}</strong>
-        <div>${item.preco}€</div>
-      </div>
-      <button type="button" class="btn-remover-item" data-idx="${index}">✕</button>
-    `;
-    cartItemsList.appendChild(row);
-  });
-
-  cartTotalValor.textContent = `${total}€`;
-
-  document.querySelectorAll(".btn-remover-item").forEach((btn) => {
-    btn.onclick = () => {
-      const idx = Number(btn.dataset.idx);
-      const atuais = obterCarrinho();
-      atuais.splice(idx, 1);
-      guardarCarrinho(atuais);
-    };
-  });
+  el.replaceChildren(...itens.map((i) => criarItem(i, comparavel)));
 }
 
-if (btnLimparCarrinho) {
-  btnLimparCarrinho.onclick = () => {
-    guardarCarrinho([]);
-  };
+function atualizarComparar() {
+  const total = paraComparar.size;
+  btnComparar.disabled = total < 2;
+  btnComparar.textContent = total ? `Comparar (${total})` : "Comparar";
+  ajudaComparar.hidden = total >= 2;
 }
 
-atualizarBadge();
+function renderizarGostos() {
+  const ids = obterGostos();
+  const trotinetes = produtos.filter((p) => ids.includes(p.id));
+  const acessorios = listaAcessorios.filter((a) => ids.includes(a.id));
+
+  // Uma trotinete que saiu dos gostos deixa de estar selecionada
+  paraComparar.forEach((id) => {
+    if (!ids.includes(id)) paraComparar.delete(id);
+  });
+
+  preencherLista(
+    listaTrotinetesEl,
+    trotinetes.map((p) => ({
+      id: p.id,
+      nome: p.nome,
+      precoTexto: `${p.preco}€`,
+      imagem: p.imagens[0],
+      link: linkProduto(p)
+    })),
+    true,
+    "Ainda não gostaste de nenhuma trotinete."
+  );
+  preencherLista(
+    listaAcessoriosEl,
+    acessorios.map((a) => ({ ...a, imagem: a.imagens[0] })),
+    false,
+    "Ainda não gostaste de nenhum acessório."
+  );
+
+  const total = trotinetes.length + acessorios.length;
+  gostosCount.textContent = total;
+  btnLimparGostos.disabled = total === 0;
+  atualizarComparar();
+}
+
+btnComparar.onclick = () => abrirComparacao(produtos.filter((p) => paraComparar.has(p.id)));
+btnLimparGostos.onclick = limparGostos;
+
+aoMudarGostos(renderizarGostos);
+renderizarGostos();

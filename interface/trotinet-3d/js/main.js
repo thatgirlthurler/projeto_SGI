@@ -1,41 +1,45 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { criarCenario } from "./cenario.js";
+import { prepararModelo } from "./modelo.js";
 
 let cena = new THREE.Scene();
-cena.background = new THREE.Color("#ffffff");
 window.cena = cena;
 
 let menuCanvas = document.getElementById("meuCanvas");
-let camara = new THREE.PerspectiveCamera(45, 520 / 430, 0.1, 500);
-camara.position.set(2.2, 1.3, 2.2);
+let camara = new THREE.PerspectiveCamera(45, 520 / 430, 0.1, 200);
+camara.position.set(2.9, 1.15, 1.9);
 
 let renderer = new THREE.WebGLRenderer({ canvas: menuCanvas, antialias: true });
 renderer.setSize(520, 430);
 renderer.shadowMap.enabled = true;
 
-// Iluminação
-const luzAmbiente = new THREE.AmbientLight("white", 1.2);
-cena.add(luzAmbiente);
-
-const luzPonto = new THREE.PointLight("white", 40);
-luzPonto.position.set(3, 4, 2);
-luzPonto.castShadow = true;
-cena.add(luzPonto);
-
-// Chão
-const chao = new THREE.Mesh(
-  new THREE.CircleGeometry(3, 48),
-  new THREE.MeshStandardMaterial({ color: "#f4f4f5", roughness: 0.9 })
-);
-chao.rotation.x = -Math.PI / 2;
-chao.receiveShadow = true;
-cena.add(chao);
-
 // OrbitControls (zoom e rotação livre com o rato)
 const controlos = new OrbitControls(camara, renderer.domElement);
-controlos.target.set(0, 0.55, 0);
+controlos.target.set(0, 0.75, 0);
+// A câmara não passa para baixo do chão nem para dentro dos prédios
+controlos.enablePan = false;
+controlos.minDistance = 0.8;
+controlos.maxDistance = 4.2;
+controlos.maxPolarAngle = Math.PI / 2 - 0.02;
 controlos.update();
+
+// Rua e iluminação (cenario.js), com os botões Dia / Fim de tarde / Noite
+const cenario = criarCenario(cena, renderer, camara, controlos.target);
+const botoesAmbiente = document.querySelectorAll("[data-ambiente]");
+
+function mudarAmbiente(nome) {
+  cenario.mudar(nome);
+  botoesAmbiente.forEach((b) => {
+    const ativo = b.dataset.ambiente === nome;
+    b.classList.toggle("active", ativo);
+    b.setAttribute("aria-pressed", ativo);
+  });
+}
+
+botoesAmbiente.forEach((b) => (b.onclick = () => mudarAmbiente(b.dataset.ambiente)));
+mudarAmbiente("dia");
 
 // Variáveis do Modelo Blender
 let quadro = null;
@@ -63,6 +67,7 @@ const btnParar = document.getElementById("btn_parar");
 
 function atualizarEstadoVisualLuzes(aceso) {
   if (btnFarol) btnFarol.classList.toggle("active", aceso);
+  cenario.ligarFarol(aceso);
 
   if (matFarol) {
     matFarol.color.set(aceso ? "#fffbeb" : "#22252a");
@@ -132,19 +137,26 @@ function reporEstadoOriginal() {
 }
 
 // Carregar GLTF
-const MODELO_PADRAO = "../blender/trotinete.gltf";
+const MODELO_PADRAO = "../blender/v2/segway.glb";
 let carregador = new GLTFLoader();
 let modeloAtual = null;
+let frenteAtual = 1; // sentido em X para onde a trotinete está virada
 let urlAtual = null;
 let pedidoAtual = 0;
 
 function limparModelo() {
+  cenario.prenderFarol(null);
+  cenario.iluminarTrotinete([]);
   if (modeloAtual) {
     cena.remove(modeloAtual);
     modeloAtual.traverse((x) => {
       if (x.isMesh) {
         if (x.geometry) x.geometry.dispose();
-        [].concat(x.material).forEach((mat) => mat && mat.dispose());
+        [].concat(x.material).forEach((mat) => {
+          if (!mat) return;
+          if (mat.map) mat.map.dispose();
+          mat.dispose();
+        });
       }
     });
     modeloAtual = null;
@@ -180,18 +192,7 @@ function carregarModelo(url) {
       const modelo = gltf.scene;
       modeloAtual = modelo;
 
-      const box = new THREE.Box3().setFromObject(modelo);
-      const tamanho = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(tamanho.x, tamanho.y, tamanho.z);
-      if (maxDim > 0) {
-        modelo.scale.setScalar(1.6 / maxDim);
-      }
-      const boxAjustada = new THREE.Box3().setFromObject(modelo);
-      const centro = boxAjustada.getCenter(new THREE.Vector3());
-      modelo.position.x -= centro.x;
-      modelo.position.z -= centro.z;
-      modelo.position.y -= boxAjustada.min.y;
-
+      const frente = prepararModelo(modelo);
       cena.add(modelo);
 
       quadro = cena.getObjectByName("Plataforma_Corpo") || cena.getObjectByName("Quadro");
@@ -203,11 +204,24 @@ function carregarModelo(url) {
           todasMalhas.push(x);
 
           if (x.material) {
-            if (x.material.name.includes("07")) matFarol = x.material;
-            if (x.material.name.includes("06")) matLanterna = x.material;
+            // "07 | Farol..." ou "Mat_07_Farol" (e não "01 | Grafite.007")
+            if (/^(Mat_)?07/.test(x.material.name)) {
+              matFarol = x.material;
+              cenario.prenderFarol(x, frente);
+            }
+            if (/^(Mat_)?06/.test(x.material.name)) matLanterna = x.material;
           }
         }
       });
+
+      cenario.iluminarTrotinete(todasMalhas);
+
+      // As trotinetes não estão todas viradas para o mesmo lado: se esta estiver
+      // ao contrário da anterior, a câmara também passa para o outro lado
+      if (frente !== frenteAtual) {
+        camara.position.x *= -1;
+        frenteAtual = frente;
+      }
 
       gltf.animations.forEach((clip) => {
         const nome = clip.name.toLowerCase();
@@ -266,7 +280,7 @@ function pintarTrotinete(corHex) {
     quadro.material.color.set(corHex);
   } else {
     todasMalhas.forEach((m) => {
-      if (m.material && m.material.name.includes("01")) {
+      if (m.material && /^(Mat_)?01/.test(m.material.name)) {
         m.material.color.set(corHex);
       }
     });
@@ -388,7 +402,11 @@ function animar() {
 
   misturador.update(Math.floor(delta / latencia_minima) * latencia_minima);
   controlos.update();
-  renderer.render(cena, camara);
+  // Enquanto se veem as fotos, o 3D está escondido e não precisa de ser desenhado
+  if (menuCanvas.clientWidth > 0) {
+    cenario.atualizar();
+    renderer.render(cena, camara);
+  }
   delta = delta % latencia_minima;
 }
 
