@@ -113,4 +113,8 @@ if (btnLimparCarrinho) {
   };
 }
 
+<<<<<<< HEAD
 atualizarBadge();
+=======
+atualizarBadge();
+>>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
