@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-<<<<<<< HEAD
 let cena = new THREE.Scene();
 cena.background = new THREE.Color("#ffffff");
 window.cena = cena;
@@ -10,25 +9,11 @@ window.cena = cena;
 let menuCanvas = document.getElementById("meuCanvas");
 let camara = new THREE.PerspectiveCamera(45, 520 / 430, 0.1, 500);
 camara.position.set(2.2, 1.3, 2.2);
-=======
-// Verifica se o produto atual é a GOODIS
-const paramsUrl = new URLSearchParams(window.location.search);
-const modeloAtual = (paramsUrl.get("modelo") || "").toLowerCase();
-const isProdutoGoodis =
-  modeloAtual.includes("goodis") ||
-  document.title.toLowerCase().includes("goodis");
 
-if (isProdutoGoodis) {
-  let cena = new THREE.Scene();
-  cena.background = new THREE.Color("#ffffff");
-  window.cena = cena;
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
+let renderer = new THREE.WebGLRenderer({ canvas: menuCanvas, antialias: true });
+renderer.setSize(520, 430);
+renderer.shadowMap.enabled = true;
 
-  let menuCanvas = document.getElementById("meuCanvas");
-  let camara = new THREE.PerspectiveCamera(45, 520 / 430, 0.1, 500);
-  camara.position.set(2.2, 1.3, 2.2);
-
-<<<<<<< HEAD
 // Iluminação
 const luzAmbiente = new THREE.AmbientLight("white", 1.2);
 cena.add(luzAmbiente);
@@ -58,101 +43,82 @@ let matFarol = null;
 let matLanterna = null;
 let todasMalhas = [];
 let misturador = null;
-=======
-  let renderer = new THREE.WebGLRenderer({ canvas: menuCanvas, antialias: true });
-  renderer.setSize(520, 430);
-  renderer.shadowMap.enabled = true;
 
-  // Iluminação
-  const luzAmbiente = new THREE.AmbientLight("white", 1.2);
-  cena.add(luzAmbiente);
+let acaoConduzir = null;
+let acaoAvancar = null;
+let acaoDobrar = null;
+let acaoFarol = null;
 
-  const luzPonto = new THREE.PointLight("white", 40);
-  luzPonto.position.set(3, 4, 2);
-  luzPonto.castShadow = true;
-  cena.add(luzPonto);
+let conduzindo = false;
+let avancando = false;
+let dobrada = false;
+let farolAceso = true; // Começa com os faróis acesos
+let animacaoEmCurso = false;
 
-  // Chão
-  const chao = new THREE.Mesh(
-    new THREE.CircleGeometry(3, 48),
-    new THREE.MeshStandardMaterial({ color: "#f4f4f5", roughness: 0.9 })
-  );
-  chao.rotation.x = -Math.PI / 2;
-  chao.receiveShadow = true;
-  cena.add(chao);
+const btnPlay = document.getElementById("btn_play");
+const btnAvancar = document.getElementById("btn_avancar");
+const btnDobrar = document.getElementById("btn_dobrar");
+const btnFarol = document.getElementById("btn_farol");
+const btnParar = document.getElementById("btn_parar");
 
-  // OrbitControls (zoom e rotação livre com o rato)
-  const controlos = new OrbitControls(camara, renderer.domElement);
-  controlos.target.set(0, 0.55, 0);
-  controlos.update();
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
-
-  // Variáveis do Modelo Blender
-  let quadro = null;
-  let matFarol = null;
-  let matLanterna = null;
-  let todasMalhas = [];
-  let misturador = new THREE.AnimationMixer(cena);
-
-  let acaoConduzir = null;
-  let acaoAvancar = null;
-  let acaoDobrar = null;
-  let acaoFarol = null;
-
-  let conduzindo = false;
-  let avancando = false;
-  let dobrada = false;
-  let farolAceso = true; // Começa com os faróis acesos
-  let animacaoEmCurso = false;
-
-<<<<<<< HEAD
 function atualizarEstadoVisualLuzes(aceso) {
   if (btnFarol) btnFarol.classList.toggle("active", aceso);
-=======
-  const btnPlay = document.getElementById("btn_play");
-  const btnAvancar = document.getElementById("btn_avancar");
-  const btnDobrar = document.getElementById("btn_dobrar");
-  const btnFarol = document.getElementById("btn_farol");
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
 
-  function atualizarEstadoVisualLuzes(aceso) {
-    if (btnFarol) btnFarol.classList.toggle("active", aceso);
+  if (matFarol) {
+    matFarol.color.set(aceso ? "#fffbeb" : "#22252a");
+    matFarol.emissive = new THREE.Color("#fef08a");
+    matFarol.emissiveIntensity = aceso ? 3.5 : 0;
+  }
+  if (matLanterna) {
+    matLanterna.color.set(aceso ? "#ef4444" : "#3b0a0a");
+    matLanterna.emissive = new THREE.Color("#ff1e1e");
+    matLanterna.emissiveIntensity = aceso ? 3.0 : 0;
+  }
+}
 
-    if (matFarol) {
-      matFarol.color.set(aceso ? "#fffbeb" : "#22252a");
-      matFarol.emissive = new THREE.Color("#fef08a");
-      matFarol.emissiveIntensity = aceso ? 3.5 : 0;
-    }
-    if (matLanterna) {
-      matLanterna.color.set(aceso ? "#ef4444" : "#3b0a0a");
-      matLanterna.emissive = new THREE.Color("#ff1e1e");
-      matLanterna.emissiveIntensity = aceso ? 3.0 : 0;
-    }
+function atualizarEstadoBotoes() {
+  const botoes = [
+    { el: btnPlay, ativo: conduzindo },
+    { el: btnAvancar, ativo: avancando },
+    { el: btnDobrar, ativo: dobrada },
+    { el: btnFarol, ativo: farolAceso }
+  ];
+
+  const haMovimentoAtivo = conduzindo || avancando || dobrada;
+
+  if (btnParar) {
+    btnParar.classList.toggle("active", animacaoEmCurso || haMovimentoAtivo);
   }
 
-  function atualizarEstadoBotoes() {
-    const botoes = [
-      { el: btnPlay, ativo: conduzindo },
-      { el: btnAvancar, ativo: avancando },
-      { el: btnDobrar, ativo: dobrada },
-      { el: btnFarol, ativo: farolAceso }
-    ];
+  botoes.forEach(({ el, ativo }) => {
+    if (!el) return;
+    if (animacaoEmCurso) {
+      el.disabled = true;
+    } else if (el === btnFarol) {
+      el.disabled = haMovimentoAtivo;
+    } else {
+      el.disabled = haMovimentoAtivo && !ativo;
+    }
+  });
+}
 
-    const haMovimentoAtivo = conduzindo || avancando || dobrada;
-
-    botoes.forEach(({ el, ativo }) => {
-      if (!el) return;
-      if (animacaoEmCurso) {
-        el.disabled = true;
-      } else if (el === btnFarol) {
-        el.disabled = haMovimentoAtivo;
-      } else {
-        el.disabled = haMovimentoAtivo && !ativo;
+function reporEstadoOriginal() {
+  if (misturador) {
+    misturador.stopAllAction();
+    [acaoConduzir, acaoAvancar, acaoDobrar].forEach((acao) => {
+      if (acao) {
+        acao.stop();
+        acao.reset();
       }
     });
+    if (acaoFarol) {
+      acaoFarol.time = farolAceso ? acaoFarol.getClip().duration : 0;
+      acaoFarol.paused = true;
+      acaoFarol.play();
+    }
+    misturador.update(0);
   }
 
-<<<<<<< HEAD
   conduzindo = false;
   avancando = false;
   dobrada = false;
@@ -207,19 +173,13 @@ function carregarModelo(url) {
   const pedido = ++pedidoAtual;
   limparModelo();
 
-=======
-  // Carregar GLTF da GOODIS (../blender/trotinete_goodis.gltf)
-  let carregador = new GLTFLoader();
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
   carregador.load(
-    "../blender/trotinete_goodis.gltf",
+    url,
     function (gltf) {
+      if (pedido !== pedidoAtual) return;
       const modelo = gltf.scene;
+      modeloAtual = modelo;
 
-<<<<<<< HEAD
-=======
-      // Auto-centrar e ajustar escala do modelo
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
       const box = new THREE.Box3().setFromObject(modelo);
       const tamanho = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(tamanho.x, tamanho.y, tamanho.z);
@@ -249,10 +209,6 @@ function carregarModelo(url) {
         }
       });
 
-<<<<<<< HEAD
-=======
-      // Mapear as 4 animações do Blender
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
       gltf.animations.forEach((clip) => {
         const nome = clip.name.toLowerCase();
         if (nome.includes("conduzir")) {
@@ -282,23 +238,13 @@ function carregarModelo(url) {
     },
     undefined,
     function (erro) {
-      console.error("Erro ao carregar ../blender/trotinete_goodis.gltf:", erro);
+      console.error("Erro ao carregar " + url + ":", erro);
     }
   );
+}
 
-  // Redimensiona o canvas quando o botão "3D" é clicado
-  window.addEventListener("ativar-modo-3d", () => {
-    const modo3D = document.getElementById("modo-3d");
-    if (!modo3D) return;
-    const rect = modo3D.getBoundingClientRect();
-    const largura = rect.width || 520;
-    const altura = rect.height || 430;
-    camara.aspect = largura / altura;
-    camara.updateProjectionMatrix();
-    renderer.setSize(largura, altura);
-  });
+carregarModelo(MODELO_PADRAO);
 
-<<<<<<< HEAD
 window.addEventListener("trocar-modelo", (e) => {
   carregarModelo((e.detail && e.detail.url) || MODELO_PADRAO);
 });
@@ -341,64 +287,94 @@ function aoTerminarAnimacao(evento) {
     acaoConduzir.stop();
     acaoConduzir.reset();
     if (btnPlay) btnPlay.classList.remove("active");
-=======
-  // Mudar Cor
-  function pintarTrotinete(corHex) {
-    if (quadro && quadro.material) {
-      quadro.material.color.set(corHex);
-    } else {
-      todasMalhas.forEach((m) => {
-        if (m.material && m.material.name.includes("01")) {
-          m.material.color.set(corHex);
-        }
-      });
-    }
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
   }
 
-  const btnPreto = document.getElementById("btn_cor_preto");
-  const btnRoxo = document.getElementById("btn_cor_roxo");
-  const btnRosa = document.getElementById("btn_cor_rosa");
-  const btnVermelho = document.getElementById("btn_cor_vermelho");
+  atualizarEstadoBotoes();
+}
 
-  if (btnPreto) btnPreto.onclick = () => pintarTrotinete("#18181b");
-  if (btnRoxo) btnRoxo.onclick = () => pintarTrotinete("#7E72BA");
-  if (btnRosa) btnRosa.onclick = () => pintarTrotinete("#B03E78");
-  if (btnVermelho) btnVermelho.onclick = () => pintarTrotinete("#dc2626");
+function criarMisturador() {
+  misturador = new THREE.AnimationMixer(cena);
+  misturador.addEventListener("finished", aoTerminarAnimacao);
+}
 
-  // --- Controlo Exclusivo das Animações (1 de cada vez + Conduzir liberta no fim) ---
-  misturador.addEventListener("finished", (evento) => {
-    animacaoEmCurso = false;
+function dispararAnimacaoExclusiva(acao, estadoAtual, botao) {
+  if (!acao || animacaoEmCurso) return estadoAtual;
 
-    if (acaoConduzir && evento.action === acaoConduzir) {
-      conduzindo = false;
-      acaoConduzir.stop();
-      acaoConduzir.reset();
-      if (btnPlay) btnPlay.classList.remove("active");
-    }
+  const novoEstado = !estadoAtual;
+  animacaoEmCurso = true;
+
+  if (botao) botao.classList.toggle("active", novoEstado);
+
+  if (novoEstado && acao.time === 0) {
+    acao.reset();
+  } else if (!novoEstado && acao.time === 0) {
+    acao.time = acao.getClip().duration;
+  }
+
+  acao.paused = false;
+  acao.timeScale = novoEstado ? 1 : -1;
+  acao.play();
+
+  atualizarEstadoBotoes();
+  return novoEstado;
+}
+
+if (btnPlay) {
+  btnPlay.onclick = () => {
+    if (animacaoEmCurso || avancando || dobrada || !acaoConduzir) return;
+    conduzindo = true;
+    animacaoEmCurso = true;
+    btnPlay.classList.add("active");
+
+    acaoConduzir.reset();
+    acaoConduzir.paused = false;
+    acaoConduzir.timeScale = 1;
+    acaoConduzir.play();
 
     atualizarEstadoBotoes();
-  });
+  };
+}
 
-  function dispararAnimacaoExclusiva(acao, estadoAtual, botao) {
-    if (!acao || animacaoEmCurso) return estadoAtual;
+if (btnAvancar) {
+  btnAvancar.onclick = () => {
+    if (animacaoEmCurso || conduzindo || dobrada) return;
+    avancando = dispararAnimacaoExclusiva(acaoAvancar, avancando, btnAvancar);
+  };
+}
 
-    const novoEstado = !estadoAtual;
-    animacaoEmCurso = true;
+if (btnDobrar) {
+  btnDobrar.onclick = () => {
+    if (animacaoEmCurso || conduzindo || avancando) return;
+    dobrada = dispararAnimacaoExclusiva(acaoDobrar, dobrada, btnDobrar);
+  };
+}
 
-    if (botao) botao.classList.toggle("active", novoEstado);
+if (btnFarol) {
+  btnFarol.onclick = () => {
+    if (animacaoEmCurso || conduzindo || avancando || dobrada) return;
 
-    if (novoEstado && acao.time === 0) {
-      acao.reset();
-    } else if (!novoEstado && acao.time === 0) {
-      acao.time = acao.getClip().duration;
+    farolAceso = !farolAceso;
+    atualizarEstadoVisualLuzes(farolAceso);
+
+    if (acaoFarol) {
+      animacaoEmCurso = true;
+      if (!farolAceso && acaoFarol.time === 0) {
+        acaoFarol.time = acaoFarol.getClip().duration;
+      }
+      acaoFarol.paused = false;
+      acaoFarol.timeScale = farolAceso ? 1 : -1;
+      acaoFarol.play();
+      atualizarEstadoBotoes();
     }
+  };
+}
 
-    acao.paused = false;
-    acao.timeScale = novoEstado ? 1 : -1;
-    acao.play();
+if (btnParar) {
+  btnParar.onclick = () => {
+    reporEstadoOriginal();
+  };
+}
 
-<<<<<<< HEAD
 // Loop de Renderização
 let relogio = new THREE.Clock();
 let delta = 0;
@@ -415,78 +391,5 @@ function animar() {
   renderer.render(cena, camara);
   delta = delta % latencia_minima;
 }
-=======
-    atualizarEstadoBotoes();
-    return novoEstado;
-  }
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
 
-  if (btnPlay) {
-    btnPlay.onclick = () => {
-      if (animacaoEmCurso || avancando || dobrada || !acaoConduzir) return;
-      conduzindo = true;
-      animacaoEmCurso = true;
-      btnPlay.classList.add("active");
-
-      acaoConduzir.reset();
-      acaoConduzir.paused = false;
-      acaoConduzir.timeScale = 1;
-      acaoConduzir.play();
-
-      atualizarEstadoBotoes();
-    };
-  }
-
-  if (btnAvancar) {
-    btnAvancar.onclick = () => {
-      if (animacaoEmCurso || conduzindo || dobrada) return;
-      avancando = dispararAnimacaoExclusiva(acaoAvancar, avancando, btnAvancar);
-    };
-  }
-
-  if (btnDobrar) {
-    btnDobrar.onclick = () => {
-      if (animacaoEmCurso || conduzindo || avancando) return;
-      dobrada = dispararAnimacaoExclusiva(acaoDobrar, dobrada, btnDobrar);
-    };
-  }
-
-  if (btnFarol) {
-    btnFarol.onclick = () => {
-      if (animacaoEmCurso || conduzindo || avancando || dobrada) return;
-
-      farolAceso = !farolAceso;
-      atualizarEstadoVisualLuzes(farolAceso);
-
-      if (acaoFarol) {
-        animacaoEmCurso = true;
-        if (!farolAceso && acaoFarol.time === 0) {
-          acaoFarol.time = acaoFarol.getClip().duration;
-        }
-        acaoFarol.paused = false;
-        acaoFarol.timeScale = farolAceso ? 1 : -1;
-        acaoFarol.play();
-        atualizarEstadoBotoes();
-      }
-    };
-  }
-
-  // Loop de Renderização
-  let relogio = new THREE.Clock();
-  let delta = 0;
-  let latencia_minima = 1 / 60;
-
-  function animar() {
-    requestAnimationFrame(animar);
-
-    delta += relogio.getDelta();
-    if (delta < latencia_minima) return;
-
-    misturador.update(Math.floor(delta / latencia_minima) * latencia_minima);
-    controlos.update();
-    renderer.render(cena, camara);
-    delta = delta % latencia_minima;
-  }
-
-  animar();
-}
+animar();

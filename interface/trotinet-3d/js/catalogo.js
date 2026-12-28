@@ -1,30 +1,25 @@
-<<<<<<< HEAD
 import { listaAcessorios } from "./acessorios.js";
 import { criarLinha } from "./layout-linhas.js";
 
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
 // =====================================================================
 //  CATÁLOGO DE TROTINETES
 //  Cada produto tem os seus próprios dados. Para mudar a página de
 //  detalhe (produto.html?modelo=ID) basta editar aqui.
 //
-<<<<<<< HEAD
 //  modelo3d -> (opcional) ficheiro .gltf deste produto no configurador 3D;
 //              sem isto usa o modelo por defeito
 //  destaque -> true = aparece também no index ("Trotinetes em destaque");
 //              sem isto, só aparece em trotinetes.html
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
 //  id      -> usado no link: produto.html?modelo=<id>
-//  nome    -> nome curto (cartão da grelha), aceita <br>
+//  nome    -> nome do cartão da grelha (index), aceita <br>
+//  nomeCurto -> nome na página trotinetes.html (sem "Trotinete Elétrica")
+//  descricao -> frase curta na página trotinetes.html
 //  titulo  -> título grande da página de detalhe, aceita <br>
 //  preco   -> número (sem €), usado no carrinho e no total
 //  imagens -> miniaturas e foto principal (por esta ordem)
 //  specs   -> lista de características (aceita <strong>)
 // =====================================================================
 
-<<<<<<< HEAD
 export const MODELO_3D_PADRAO = "../blender/trotinete.gltf";
 
 export const produtos = [
@@ -34,14 +29,9 @@ export const produtos = [
     modelo3d: "../blender/trotinete.gltf",
     nomeCurto: "SEGWAY-NINEBOT E3",
     descricao: "Uma trotinete elétrica de visual sóbrio, com guiador reto e plataforma para os pés.",
-=======
-export const produtos = [
-  {
-    id: "segway-e3",
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
     nome: "Trotinete Elétrica<br>SEGWAY-NINEBOT E3",
     titulo: "Trotinete Elétrica SEGWAY-NINEBOT NINEBOT E2 Pro E<br>(750 W - Autonomia: 40 Km)",
-    preco: 250,
+    preco: 249.99,
     imagens: [
       "https://contents.mediadecathlon.com/m26777288/k$3b7e9b41b7a8828a0d34bcb65c02960c/picture.jpg?format=auto&f=3000x0",
       "https://www.worten.pt/i/0781ecaee7ff6f4d5a83f9c8c91cff607597b293",
@@ -59,16 +49,13 @@ export const produtos = [
   },
   {
     id: "ausom-l2",
-<<<<<<< HEAD
     destaque: true,
     modelo3d: "../blender/trotinete_ausom.gltf",
     nomeCurto: "Ausom L2 Max",
     descricao: "Uma trotinete elétrica com pneus robustos e uma plataforma larga para os pés.",
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
     nome: "Trotinete Elétrica<br>Ausom L2 Max",
     titulo: "Trotinete Elétrica Ausom L2 Max",
-    preco: 750,
+    preco: 749.99,
     imagens: [
       "https://www.worten.pt/i/5df7cba6c89ac0c2be9ba89e62cb44a88ee18ec1",
       "https://www.worten.pt/i/57be67be08d5d581b2bf58aa8586c0be28c971ea",
@@ -85,16 +72,13 @@ export const produtos = [
   },
   {
     id: "GOODIS-GO",
-<<<<<<< HEAD
     destaque: true,
     modelo3d: "../blender/trotinete_goodis.gltf",
     nomeCurto: "GOODIS GO 8.5'",
     descricao: "Uma trotinete elétrica de 8.5'' com motor de 350 W a 450 W e autonomia até 25 km.",
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
     nome: "Trotinete Elétrica GOODIS GO 8.5'<br>(350 W - 450 W - Autonomia: 25 Km)",
     titulo: "Trotinete Elétrica GOODIS GO 8.5' (350 W - 450 W - Autonomia: 25 Km)",
-    preco: 150,
+    preco: 149.99,
     imagens: [
       "https://www.worten.pt/i/f5011b27da0dde33d696d2c37b87001acf8a12fd",
       "https://www.worten.pt/i/44e0dfedd60c61c5e51cc2364edbff9a25f48fd2",
@@ -107,7 +91,6 @@ export const produtos = [
       "<strong>Rodas e Tração:</strong> (editar) tamanho e tipo de pneus.",
       "<strong>Segurança e Iluminação:</strong> (editar) travões e luzes.",
       "<strong>Design e Resistência:</strong> (editar) peso, carga máxima e proteção IP."
-<<<<<<< HEAD
     ]
   },
   {
@@ -174,8 +157,6 @@ export const produtos = [
       "<strong>Rodas e suspensão:</strong> Pneus off-road pneumáticos de 9 e sistema de amortecimento dianteiro e traseiro com molas duplas.",
       "<strong>Segurança e Iluminação:</strong> Travões de disco duplos ventilados de 120 mm (dianteiro e traseiro) e sistema de iluminação LED com 6 luzes (1 farol, 2 luzes auxiliares e 3 luzes traseiras de aviso).",
       "<strong>Design:</strong> Dobrável rapidamente com trava de segurança, ecrã LED digital de alta definição, guiador telescópico ajustável em 3 níveis e assento amovível e acolchoado."
-=======
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
     ]
   }
 ];
@@ -189,7 +170,6 @@ export function linkProduto(item) {
   return `./produto.html?modelo=${item.id}`;
 }
 
-<<<<<<< HEAD
 // ----- Cartões do index.html (só correm se as grelhas existirem na página) -----
 function criarCard({ nome, precoTexto, imagens, link, svgFallback }) {
   let indice = 0;
@@ -231,30 +211,13 @@ function criarCard({ nome, precoTexto, imagens, link, svgFallback }) {
   return card;
 }
 
-=======
-// ----- Grelha do index.html (só corre se a grelha existir na página) -----
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
 const grelha = document.getElementById("grelha-produtos");
-
 if (grelha) {
-  produtos.forEach((item) => {
-    let indiceAtual = 0;
-    const link = linkProduto(item);
+  // trotinetes.html usa data-layout="linhas"; o index usa cartões em grelha
+  const emLinhas = grelha.dataset.layout === "linhas";
 
-    const card = document.createElement("article");
-    card.className = "card-trotinete";
-    card.innerHTML = `
-      <div class="card-box-branca">
-        <a href="${link}" class="card-img-link">
-          <img src="${item.imagens[0]}" alt="${item.nome.replace(/<br>/g, " ")}">
-        </a>
-        <button type="button" class="seta-card" title="Próxima imagem">›</button>
-      </div>
-      <a href="${link}" class="card-nome">${item.nome}</a>
-      <span class="card-preco">${item.preco}€</span>
-    `;
+  const lista = emLinhas ? produtos : produtos.filter((p) => p.destaque);
 
-<<<<<<< HEAD
   lista.forEach((item) => {
     const dados = {
       nome: item.nome,
@@ -262,18 +225,14 @@ if (grelha) {
       precoTexto: `${item.preco}€`,
       imagens: item.imagens,
       link: linkProduto(item)
-=======
-    const imgEl = card.querySelector("img");
-    const btnSeta = card.querySelector(".seta-card");
-
-    btnSeta.onclick = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      indiceAtual = (indiceAtual + 1) % item.imagens.length;
-      imgEl.src = item.imagens[indiceAtual];
->>>>>>> parent of 9cca5a9 (Substitui a primeira versão do site pela nova)
     };
+    grelha.appendChild(emLinhas ? criarLinha(dados) : criarCard(dados));
+  });
+}
 
-    grelha.appendChild(card);
+const grelhaAcessoriosIndex = document.getElementById("grelha-acessorios-index");
+if (grelhaAcessoriosIndex) {
+  listaAcessorios.forEach((item) => {
+    grelhaAcessoriosIndex.appendChild(criarCard(item));
   });
 }
