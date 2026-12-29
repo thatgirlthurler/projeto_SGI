@@ -204,6 +204,9 @@ function carregarModelo(url) {
           todasMalhas.push(x);
 
           if (x.material) {
+            // Guardada para o botão "Cor original"
+            if (x.material.color) x.material.userData.corOriginal ??= x.material.color.clone();
+
             // "07 | Farol..." ou "Mat_07_Farol" (e não "01 | Grafite.007")
             if (/^(Mat_)?07/.test(x.material.name)) {
               matFarol = x.material;
@@ -274,18 +277,17 @@ window.addEventListener("ativar-modo-3d", () => {
   renderer.setSize(largura, altura);
 });
 
-// Mudar Cor
+// Mudar Cor (sem cor indicada, volta à original do modelo)
 function pintarTrotinete(corHex) {
-  if (quadro && quadro.material) {
-    quadro.material.color.set(corHex);
-  } else {
-    todasMalhas.forEach((m) => {
-      if (m.material && /^(Mat_)?01/.test(m.material.name)) {
-        m.material.color.set(corHex);
-      }
-    });
-  }
+  const materiais =
+    quadro && quadro.material
+      ? [quadro.material]
+      : todasMalhas.map((m) => m.material).filter((mat) => mat && /^(Mat_)?01/.test(mat.name));
+
+  materiais.forEach((mat) => mat.color.set(corHex || mat.userData.corOriginal));
 }
+
+document.getElementById("btn_cor_original").onclick = () => pintarTrotinete();
 
 document.getElementById("btn_cor_preto").onclick = () => pintarTrotinete("#18181b");
 document.getElementById("btn_cor_azul").onclick = () => pintarTrotinete("#003140");
