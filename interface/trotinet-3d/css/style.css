@@ -850,6 +850,18 @@ body {
   cursor: pointer;
 }
 
+/* Voltar à cor original do modelo 3D */
+.dot-original {
+  background: #ffffff;
+  color: var(--azul);
+}
+
+.dot-original svg {
+  display: block;
+  width: 66%;
+  margin: auto;
+}
+
 .mini-pill {
   background: #ffffff;
   border: 1px solid var(--menta);
